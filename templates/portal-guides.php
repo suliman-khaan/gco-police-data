@@ -26,7 +26,9 @@ defined( 'ABSPATH' ) || exit;
 			</a>
 			<div class="gco-pd-guide__body">
 				<h3 class="gco-pd-guide__title"><a href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $card['title'] ); ?></a></h3>
+				<?php if ( empty( $card['highlight'] ) ) : ?>
 				<a class="gco-pd-guide__more" href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $read_text ); ?><span class="gco-pd-sr">: <?php echo esc_html( $card['title'] ); ?></span><?php echo GCO_PD_Icons::get( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+			<?php endif; ?>
 			</div>
 		</article>
 	<?php endforeach; ?>

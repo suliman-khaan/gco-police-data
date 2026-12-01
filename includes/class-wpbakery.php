@@ -175,6 +175,7 @@ final class GCO_PD_WPBakery {
 						self::text( 'category', 'Category slug', 'Used when no IDs are given.' ),
 						self::text( 'limit', 'Number of cards', '', '4' ),
 						self::text( 'highlight', 'Highlighted card IDs', 'Comma separated. Pages are highlighted automatically; add IDs here to highlight any other card.' ),
+						self::text( 'highlight_label', 'Highlighted card label', 'Put in front of a highlighted card\'s title, e.g. Shop. Leave empty for none.', 'Shop' ),
 					),
 					$card
 				),

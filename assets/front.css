@@ -210,7 +210,9 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 
 /* Force page template */
 .gco-pd-fpage { margin: 0 0 40px; }
-.gco-pd-fpage > * + * { margin-top: 20px; }
+.gco-pd-fpage > * + * { margin-top: 40px; }
+.gco-pd-fpage > .gco-pd-hero + * { margin-top: 32px; }
+@media (max-width: 760px) { .gco-pd-fpage > * + * { margin-top: 28px; } .gco-pd-fpage > .gco-pd-hero + * { margin-top: 22px; } }
 .gco-pd-anchor { scroll-margin-top: 110px; }
 .gco-pd-fcard { font-size: .9rem; }
 .gco-pd-fcard .gco-pd-card__head { margin-bottom: 12px; }
@@ -276,7 +278,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-inspect__text .gco-pd-card__title { margin-bottom: .4em; }
 .gco-pd-inspect__media { flex: none; width: 170px; }
 .gco-pd-inspect__img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.gco-pd-inspect__cta { flex: none; }
+.gco-pd-inspect__cta { margin: 22px 0 0; text-align: center; }
 .gco-pd-inspect__cta .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }
 .gco-pd-inspect__products { margin-top: 18px; }
 .gco-pd-freview { align-items: flex-start; }
@@ -344,6 +346,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 /* Force page: the same look as the main police page: full-width hero band, a row of key figures, full-width cards */
 .gco-pd-fpage { --gco-line: #e3e8e7; --gco-ink: #1d2424; --gco-mute: #5d6866; }
 .gco-pd-fpage .gco-pd-card { box-shadow: none; }
+@media (min-width: 761px) { .gco-pd-fpage .gco-pd-fcard { padding: 26px 30px 30px; } .gco-pd-fpage .gco-pd-fcard .gco-pd-card__head { margin-bottom: 18px; } }
 .gco-pd-fpage .gco-pd-card__title { font-weight: 800; letter-spacing: -.01em; }
 .gco-pd-fpage .gco-pd-fcard .gco-pd-card__title { font-size: 1.35rem; }
 .gco-pd-fpage .gco-pd-fcard { font-size: .94rem; }
@@ -368,20 +371,26 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fhero__crestwrap { flex: none; display: grid; place-items: center; padding: 14px 18px; border-radius: 10px; background: rgba(4, 56, 54, .6); }
 .gco-pd-fhero__crest { display: block; max-width: 200px; max-height: 120px; width: auto; height: auto; }
 
-/* FOI at a glance: a row of figure cards (same tiles as the main page stats) */
+/* "[Force] Firearms Licensing at a glance": the same grey stat tiles as the main police page, under a plain heading */
+.gco-pd-fglance__head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.gco-pd-fglance__head .gco-pd-card__icon { width: 34px; height: 34px; color: var(--gco-brand); margin-top: 2px; flex: none; }
+.gco-pd-fglance__head > div { flex: 1 1 0; min-width: 0; }
+.gco-pd-fglance__title { margin: 0; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; color: var(--gco-ink); }
+.gco-pd-fglance__sub { margin: .25em 0 0; font-size: .9rem; color: var(--gco-mute); }
+.gco-pd-fglance__link { flex: none; margin-top: .4em; font-size: .85rem; white-space: nowrap; color: var(--gco-brand); text-decoration: underline; text-underline-offset: 2px; }
 .gco-pd-stats--glance { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gco-pd-stats--glance .gco-pd-stat__label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .gco-pd-stats--glance .gco-pd-na { font-size: 1.1rem; font-weight: 600; }
-.gco-pd-stat--national { background: #eef5f3; }
 @media (max-width: 1024px) { .gco-pd-stats--glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) {
 	.gco-pd-stats--glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 	.gco-pd-stats--glance .gco-pd-stat { padding: 12px; }
 	.gco-pd-stats--glance .gco-pd-stat__icon { display: none; }
 	.gco-pd-stats--glance .gco-pd-stat__value { font-size: 1.3rem; }
+	.gco-pd-fglance__head { flex-wrap: wrap; }
+	.gco-pd-fglance__link { margin-left: 48px; }
 }
-.gco-pd-fglance__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gco-line); }
-.gco-pd-fglance__change { display: flex; gap: 8px; align-items: center; margin: 0; padding: 7px 12px; border-radius: 6px; font-size: .85rem; }
+.gco-pd-fglance__change { display: flex; gap: 8px; align-items: center; margin: 14px 0 0; padding: 8px 14px; border-radius: 8px; font-size: .88rem; }
 .gco-pd-fglance__change .gco-pd-icon { width: 16px; height: 16px; flex: none; }
 .gco-pd-fglance__change--down { background: var(--gco-ok-bg); color: var(--gco-ok); }
 .gco-pd-fglance__change--up { background: var(--gco-bad-bg); color: var(--gco-bad); }
@@ -393,7 +402,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fjump a:hover, .gco-pd-fjump a[aria-current="true"] { background: var(--gco-soft); border-color: var(--gco-brand); color: var(--gco-brand) !important; }
 
 /* GP medical and contact side by side; contact on its own splits address and details */
-.gco-pd-fpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.gco-pd-fpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
 @media (min-width: 600px) {
 	.gco-pd-fpage > #gco-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 28px; }
 	.gco-pd-fpage > #gco-contact > .gco-pd-card__head, .gco-pd-fpage > #gco-contact > .gco-pd-fnote { grid-column: 1 / -1; }
@@ -431,13 +440,15 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-share .a2a_kit { line-height: 1; }
 .gco-pd-ffeedback { margin-top: 14px; }
 
-/* Guide cards: a page (such as the shop landing page) stands out from the blog articles beside it. */
-.gco-pd-guide--highlight { background: var(--gco-brand); border-color: var(--gco-brand); box-shadow: 0 10px 26px rgba(6, 77, 73, .30); }
-.gco-pd-guide--highlight .gco-pd-guide__title a, .gco-pd-guide--highlight .gco-pd-guide__more { color: #fff !important; }
-.gco-pd-guide--highlight .gco-pd-guide__media { background: #043836; }
-.gco-pd-guide__placeholder--shield { flex-direction: column; gap: 10px; background: radial-gradient(circle at 30% 20%, #12857d 0%, #064d49 55%, #032e2c 100%); color: #fff; }
-.gco-pd-guide__placeholder--shield .gco-pd-icon { width: 64px; height: 64px; opacity: 1; stroke-width: 1.6; }
-.gco-pd-guide__badge { padding: 3px 12px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+/* Guide cards: a page (such as the shop landing page) stands out from the blog articles beside it: solid green, big icon, the whole card is the link. */
+.gco-pd-guide--highlight { position: relative; background: var(--gco-brand); border-color: var(--gco-brand); box-shadow: 0 10px 26px rgba(6, 77, 73, .30); }
+.gco-pd-guide--highlight .gco-pd-guide__title a { color: #fff !important; }
+.gco-pd-guide--highlight .gco-pd-guide__title a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.gco-pd-guide--highlight .gco-pd-guide__title { margin-bottom: 0; font-size: 1.1rem; }
+.gco-pd-guide--highlight .gco-pd-guide__media { background: var(--gco-brand); }
+.gco-pd-guide__placeholder--shield { flex-direction: column; gap: 14px; background: var(--gco-brand); color: #fff; }
+.gco-pd-guide__placeholder--shield .gco-pd-icon { width: 104px; height: 104px; opacity: 1; stroke-width: 1.4; }
+.gco-pd-guide__badge { padding: 4px 14px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 
 /* A-Z browse: collapsed hint */
 .gco-pd-az__hint { margin: 0; padding: 14px 0 4px; color: var(--gco-mute); font-size: .9rem; }

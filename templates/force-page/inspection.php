@@ -25,12 +25,12 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( $image ) : ?>
 			<div class="gco-pd-inspect__media"><?php echo $image; ?></div>
 		<?php endif; ?>
-		<?php if ( '' !== $btn_text && '' !== $btn_url ) : ?>
-			<div class="gco-pd-inspect__cta"><a class="gco-pd-button" href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_text ); ?><?php echo GCO_PD_Icons::get( 'arrow-right' ); ?></a></div>
-		<?php endif; ?>
 	</div>
 	<?php if ( $products ) : ?>
 		<div class="gco-pd-inspect__products"><?php echo $products; ?></div>
+	<?php endif; ?>
+	<?php if ( '' !== $btn_text && '' !== $btn_url ) : ?>
+		<p class="gco-pd-inspect__cta"><a class="gco-pd-button" href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_text ); ?><?php echo GCO_PD_Icons::get( 'arrow-right' ); ?></a></p>
 	<?php endif; ?>
 </section>
 <?php
