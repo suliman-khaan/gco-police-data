@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 			<a class="gco-pd-az__letter" href="#<?php echo esc_attr( $id . '-' . $letter ); ?>" data-letter="<?php echo esc_attr( $letter ); ?>"><?php echo esc_html( $letter ); ?></a>
 		<?php endforeach; ?>
 	</nav>
-	<p class="gco-pd-az__hint" hidden>Choose a letter, or All, to see the police forces.</p>
+	<p class="gco-pd-az__hint" hidden>Choose a letter or select All to find your local force</p>
 	<div class="gco-pd-az__groups">
 		<?php foreach ( $groups as $letter => $forces ) : ?>
 			<section class="gco-pd-az__group" id="<?php echo esc_attr( $id . '-' . $letter ); ?>" data-letter="<?php echo esc_attr( $letter ); ?>">
