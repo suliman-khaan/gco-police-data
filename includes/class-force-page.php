@@ -128,6 +128,9 @@ final class GCO_PD_Force_Page {
 	private static function hero( array $force, array $profile, array $shared ) {
 		$image_id = $profile['hero_image'] ? $profile['hero_image'] : $shared['hero_image'];
 		$image    = $image_id ? wp_get_attachment_image_url( (int) $image_id, 'full' ) : '';
+		if ( ! $image ) {
+			$image = self::portal_hero_image();
+		}
 
 		$crumbs = array( array( 'Home', home_url( '/' ) ) );
 		$portal = GCO_PD_Settings::get_int( 'portal_page_id' );
@@ -163,6 +166,27 @@ final class GCO_PD_Force_Page {
 			) : '',
 			'crumbs'  => $crumbs,
 		);
+	}
+
+	/**
+	 * The photo set on the main police page's hero, so force pages without a photo of their own look like it.
+	 *
+	 * @return string URL or ''.
+	 */
+	private static function portal_hero_image() {
+		$portal = GCO_PD_Settings::get_int( 'portal_page_id' );
+		if ( ! $portal ) {
+			return '';
+		}
+		$content = (string) get_post_field( 'post_content', $portal );
+		if ( ! preg_match( '/\[gco_police_hero[^\]]*\bimage="([^"]+)"/', $content, $m ) ) {
+			return '';
+		}
+		if ( ctype_digit( $m[1] ) ) {
+			$url = wp_get_attachment_image_url( (int) $m[1], 'full' );
+			return $url ? $url : '';
+		}
+		return esc_url_raw( $m[1] );
 	}
 
 	/**

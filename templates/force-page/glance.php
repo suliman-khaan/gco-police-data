@@ -4,6 +4,7 @@
  * hero, like the stat cards on the main police page.
  *
  * @var string      $name     Force name.
+ * @var string      $heading  The page title, e.g. "Derbyshire Police Firearms Licensing".
  * @var array[]     $rows     label, figure (from GCO_PD_Shortcodes::figure()).
  * @var array|null  $change   days, pct, direction: shotgun grant, latest vs previous FOI.
  * @var array[]     $stats    [value, label, icon].
@@ -11,8 +12,6 @@
  * @var string      $date     Response date (or round).
  * @var bool        $stale    The force missed the latest round.
  * @var string      $round    Round shown.
- * @var string      $btn_text Shop button text.
- * @var string      $btn_url  Shop button URL.
  *
  * @package GCO_Police_Data
  */
@@ -20,14 +19,16 @@
 defined( 'ABSPATH' ) || exit;
 
 $gco_pd_when = array_filter( array( (string) $ref, $date ) );
+// "[Police force] Firearms Licensing at a glance", using the page title when it already says Firearms Licensing.
+$gco_pd_heading = preg_match( '/firearms licen[cs]ing/i', (string) $heading ) ? (string) $heading : $name . ' Firearms Licensing';
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- icons are fixed markup.
 ?>
-<section class="gco-pd-card gco-pd-fcard gco-pd-fglance" id="gco-glance" aria-labelledby="gco-glance-title">
-	<header class="gco-pd-card__head">
+<section class="gco-pd-fglance" id="gco-glance" aria-labelledby="gco-glance-title">
+	<header class="gco-pd-fglance__head">
 		<?php echo GCO_PD_Icons::get( 'chart', 'gco-pd-card__icon' ); ?>
 		<div class="gco-pd-card__titles">
-			<h2 class="gco-pd-card__title" id="gco-glance-title"><?php echo $rows ? 'FOI at a glance' : 'National figures at a glance'; ?></h2>
-			<p class="gco-pd-card__sub">
+			<h2 class="gco-pd-fglance__title" id="gco-glance-title"><?php echo esc_html( $gco_pd_heading . ' at a glance' ); ?></h2>
+			<p class="gco-pd-fglance__sub">
 				<?php
 				if ( $rows ) {
 					echo esc_html(
@@ -42,11 +43,11 @@ $gco_pd_when = array_filter( array( (string) $ref, $date ) );
 			</p>
 		</div>
 		<?php if ( $rows ) : ?>
-			<a class="gco-pd-card__link" href="#gco-waits">See full waiting times <?php echo GCO_PD_Icons::get( 'arrow-down' ); ?></a>
+			<a class="gco-pd-fglance__link" href="#gco-waits">See full waiting times <?php echo GCO_PD_Icons::get( 'arrow-down' ); ?></a>
 		<?php endif; ?>
 	</header>
 
-	<div class="gco-pd-stats gco-pd-stats--plain gco-pd-stats--glance">
+	<div class="gco-pd-stats gco-pd-stats--glance">
 		<?php foreach ( $rows as $row ) : ?>
 			<div class="gco-pd-stat">
 				<span class="gco-pd-stat__icon"><?php echo GCO_PD_Icons::get( 'clock' ); ?></span>
@@ -76,21 +77,11 @@ $gco_pd_when = array_filter( array( (string) $ref, $date ) );
 		<?php endforeach; ?>
 	</div>
 
-	<?php $gco_pd_has_change = $change && 0 !== $change['days']; ?>
-	<?php if ( $gco_pd_has_change || ( '' !== $btn_text && '' !== $btn_url ) ) : ?>
-		<div class="gco-pd-fglance__foot">
-			<?php if ( $gco_pd_has_change ) : ?>
-				<p class="gco-pd-fglance__change gco-pd-fglance__change--<?php echo esc_attr( (string) $change['direction'] ); ?>">
-					<?php echo GCO_PD_Icons::get( $change['days'] > 0 ? 'arrow-up' : 'arrow-down' ); ?>
-					<span>Shotgun grants <?php echo esc_html( abs( $change['days'] ) . ' ' . ( 1 === abs( $change['days'] ) ? 'day' : 'days' ) . ( $change['days'] > 0 ? ' slower' : ' faster' ) ); ?> than the previous FOI response.</span>
-				</p>
-			<?php else : ?>
-				<span></span>
-			<?php endif; ?>
-			<?php if ( '' !== $btn_text && '' !== $btn_url ) : ?>
-				<a class="gco-pd-button" href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_text ); ?><?php echo GCO_PD_Icons::get( 'arrow-right' ); ?></a>
-			<?php endif; ?>
-		</div>
+	<?php if ( $change && 0 !== $change['days'] ) : ?>
+		<p class="gco-pd-fglance__change gco-pd-fglance__change--<?php echo esc_attr( (string) $change['direction'] ); ?>">
+			<?php echo GCO_PD_Icons::get( $change['days'] > 0 ? 'arrow-up' : 'arrow-down' ); ?>
+			<span>Shotgun grants <?php echo esc_html( abs( $change['days'] ) . ' ' . ( 1 === abs( $change['days'] ) ? 'day' : 'days' ) . ( $change['days'] > 0 ? ' slower' : ' faster' ) ); ?> than the previous FOI response.</span>
+		</p>
 	<?php endif; ?>
 </section>
 <?php

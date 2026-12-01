@@ -862,6 +862,24 @@ final class GCO_PD_Shortcodes {
 	}
 
 	/**
+	 * A guide card's title. A highlighted card (a shop-style page) gets a label in front of it, e.g. "Shop Police
+	 * Approved Gun Cabinets", unless the title already starts with it.
+	 *
+	 * @param WP_Post $post      Post.
+	 * @param int[]   $highlight IDs highlighted by hand.
+	 * @param string  $label     Label, '' for none.
+	 * @return string
+	 */
+	private static function guide_title( $post, array $highlight, $label ) {
+		$title = get_the_title( $post );
+		$label = trim( (string) $label );
+		if ( '' === $label || ( 'post' === $post->post_type && ! in_array( (int) $post->ID, $highlight, true ) ) ) {
+			return $title;
+		}
+		return 0 === stripos( $title, $label . ' ' ) ? $title : $label . ' ' . $title;
+	}
+
+	/**
 	 * [gco_police_guides ids="4904,9750" category="" limit="4"]
 	 *
 	 * Cards for guide pages or posts: featured image, title and "Read the guide". ids keeps the given
@@ -881,6 +899,7 @@ final class GCO_PD_Shortcodes {
 					'title'     => 'Application and Gun Cabinet Guides',
 					'subtitle'  => 'Practical advice to help with your firearms or shotgun certificate application and home security arrangements.',
 				'highlight' => '',
+				'highlight_label' => 'Shop',
 				)
 			),
 			$atts,
@@ -917,7 +936,7 @@ final class GCO_PD_Shortcodes {
 			// highlight="" can mark any other card the same way.
 			$cards[] = array(
 				'url'       => get_permalink( $post ),
-				'title'     => get_the_title( $post ),
+				'title'     => self::guide_title( $post, $highlight, $atts['highlight_label'] ),
 				'highlight' => 'post' !== $post->post_type || in_array( (int) $post->ID, $highlight, true ),
 				'image' => get_the_post_thumbnail(
 					$post,

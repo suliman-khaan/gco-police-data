@@ -33,7 +33,7 @@ $gco_pd_part = static function ( $name, $vars ) {
 ?>
 <div class="gco-pd gco-pd-fpage">
 	<?php echo $gco_pd_part( 'hero', $hero ); ?>
-	<?php echo $gco_pd_part( 'glance', $glance ? array_merge( $glance, array( 'name' => $name ) ) : null ); ?>
+	<?php echo $gco_pd_part( 'glance', $glance ? array_merge( $glance, array( 'name' => $name, 'heading' => (string) ( $hero['title'] ?? '' ) ) ) : null ); ?>
 
 	<?php if ( count( $nav ) > 1 ) : ?>
 		<nav class="gco-pd-fjump" aria-label="On this page" data-gco-fnav>

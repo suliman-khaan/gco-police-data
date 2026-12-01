@@ -291,6 +291,15 @@ The client found the sidebar made the force pages busy and limited the content w
 - Removed: the two-column layout, the sticky sidebar and the sidebar styles.
 - Tested on all 43 forces (no warnings) and on desktop and phone widths.
 
+### 0.8.1 — client round 2 on the main page and force pages (29 Nov 2026)
+
+- A-Z hint reads "Choose a letter or select All to find your local force".
+- Highlighted guide card (the shop page): solid green instead of a gradient, a much larger shield, no "Read the guide" line, the whole card is the link, and "Shop" is put in front of the title (`highlight_label`, default Shop).
+- Force pages: the hero photo falls back to the photo set on the main police page's hero (a force's own photo, then the shared default, then the main page's), in black and white like the main page.
+- "FOI at a glance" is now "[Page title] at a glance" (e.g. "Derbyshire Police Firearms Licensing at a glance"), the shop button is gone, and the figures use the same grey stat tiles as the main page without a card around them.
+- Security inspection: the shop button is centred under the products. The shared product list on live holds four IDs but 5026 no longer exists, so a replacement product ID is needed under Force Pages > Shared defaults to fill the fourth place.
+- More space between the sections of a force page (40px, up from 20px; 28px on phones) and roomier cards.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
