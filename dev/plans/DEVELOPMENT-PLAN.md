@@ -300,6 +300,10 @@ The client found the sidebar made the force pages busy and limited the content w
 - Security inspection: the shop button is centred under the products. The shared product list on live holds four IDs but 5026 no longer exists, so a replacement product ID is needed under Force Pages > Shared defaults to fill the fourth place.
 - More space between the sections of a force page (40px, up from 20px; 28px on phones) and roomier cards.
 
+### 0.8.2 — chart label no longer clipped (found on live, 2 Dec 2026)
+
+With both rounds published, the force page bar chart cut off its left label ("November 2026 (latest FOI)" showed as "ber 2026 (latest FOI)"): the label column was a fixed 150px. The column is now sized from the longest label (about 8px a character), so the labels always fit; short labels keep the old width, and a very long label is shortened with an ellipsis. Three unit tests added.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.

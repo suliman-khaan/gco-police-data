@@ -219,7 +219,14 @@ final class GCO_PD_SVG_Chart {
 
 		list( $axis_max, $step ) = self::nice_axis( max( $values ) );
 
-		$left   = 150;
+		// The label column is sized from the longest label (about 8px a character at 13px), so long labels such as
+		// "November 2026 (latest FOI)" are never clipped; beyond half the chart width a label is shortened with an ellipsis.
+		$longest = 0;
+		foreach ( array_keys( $items ) as $label ) {
+			$longest = max( $longest, mb_strlen( (string) $label ) );
+		}
+		$left      = (int) min( self::WIDTH * 0.5, max( 150, ceil( $longest * 8.2 ) + 24 ) );
+		$max_chars = (int) floor( ( $left - 24 ) / 8.2 );
 		$right  = 70;
 		$top    = 8;
 		$row_h  = 38;
@@ -257,7 +264,7 @@ final class GCO_PD_SVG_Chart {
 		foreach ( $items as $label => $value ) {
 			$latest = $mark_last && $i === $count - 1;
 			$cy     = $top + $i * $row_h + $row_h / 2;
-			$svg   .= '<text x="' . ( $left - 12 ) . '" y="' . round( $cy + 4, 1 ) . '" text-anchor="end" font-size="13" fill="#1c2b29"' . ( $latest ? ' font-weight="600"' : '' ) . '>' . self::e( $label ) . '</text>';
+			$svg   .= '<text x="' . ( $left - 12 ) . '" y="' . round( $cy + 4, 1 ) . '" text-anchor="end" font-size="13" fill="#1c2b29"' . ( $latest ? ' font-weight="600"' : '' ) . '>' . self::e( mb_strlen( (string) $label ) > $max_chars ? mb_substr( (string) $label, 0, $max_chars - 1 ) . '…' : $label ) . '</text>';
 			if ( null === $value ) {
 				$svg .= '<text x="' . ( $left + 8 ) . '" y="' . round( $cy + 4, 1 ) . '" font-size="13" font-style="italic" fill="#6b7775">Not provided</text>';
 			} else {
