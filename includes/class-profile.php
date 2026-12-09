@@ -161,7 +161,7 @@ final class GCO_PD_Profile {
 			'share_title'          => 'Know someone applying or renewing their certificate with {force}?',
 			'share_text'           => 'Share these latest waiting times with them.',
 			'feedback_text'        => '<strong>Have feedback you wish to share?</strong> If you have had a recent interaction with {force} Firearms Licensing and wish to share it, please let us know by email and we\'ll consider adding it to this page.',
-			'guide_ids'           => '',
+			'guide_ids'           => '4904,9750,1344,9773',
 			'guides_url'          => '',
 			'disclaimer'          => '',
 		);

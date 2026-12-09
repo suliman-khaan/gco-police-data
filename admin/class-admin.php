@@ -316,16 +316,7 @@ final class GCO_PD_Admin {
 	 */
 	public static function page_forces() {
 		self::require_cap();
-		$pages = get_posts(
-			array(
-				'post_type'      => 'page',
-				'post_status'    => 'publish',
-				'posts_per_page' => 500,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'no_found_rows'  => true,
-			)
-		);
+		$pages = self::page_choices();
 		self::render(
 			'forces',
 			array(
@@ -333,6 +324,18 @@ final class GCO_PD_Admin {
 				'pages'  => $pages,
 			)
 		);
+	}
+
+	/**
+	 * Published pages for the "linked page" dropdowns: only ID and title are read. get_posts() would load the full
+	 * content of up to 500 pages (page-builder markup is large) and their meta on every visit to these screens.
+	 *
+	 * @return object[] Objects with ID and post_title.
+	 */
+	private static function page_choices() {
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' ORDER BY post_title ASC LIMIT 500" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return is_array( $rows ) ? $rows : array();
 	}
 
 	/**
@@ -350,16 +353,7 @@ final class GCO_PD_Admin {
 			'settings',
 			array(
 				'settings' => GCO_PD_Settings::all(),
-				'pages'    => get_posts(
-					array(
-						'post_type'      => 'page',
-						'post_status'    => 'publish',
-						'posts_per_page' => 500,
-						'orderby'        => 'title',
-						'order'          => 'ASC',
-						'no_found_rows'  => true,
-					)
-				),
+				'pages'    => self::page_choices(),
 			)
 		);
 	}

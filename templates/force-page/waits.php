@@ -23,6 +23,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+$gco_pd_help = 'Actual average: the force gave an exact average from its records. Estimate: the force could only give an approximate figure. Not provided: the force did not answer that question.';
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- icons and GCO_PD_Shortcodes helpers return escaped markup.
 ?>
 <section class="gco-pd-card gco-pd-fcard gco-pd-anchor" id="gco-waits">
@@ -57,7 +58,11 @@ defined( 'ABSPATH' ) || exit;
 		<div class="gco-pd-scroll">
 			<table class="gco-pd-table gco-pd-table--fwaits">
 				<caption class="gco-pd-sr"><?php echo esc_html( $name . ' waiting times, ' . $round ); ?></caption>
-				<thead><tr><th scope="col">Application type</th><th scope="col" class="gco-pd-num">Processing time</th></tr></thead>
+				<thead><tr>
+						<th scope="col">Application type</th>
+						<th scope="col" class="gco-pd-num">Processing time</th>
+						<th scope="col" class="gco-pd-center">Figure Type <span class="gco-pd-info" tabindex="0" role="note" aria-label="<?php echo esc_attr( $gco_pd_help ); ?>" data-tip="<?php echo esc_attr( $gco_pd_help ); ?>"><?php echo GCO_PD_Icons::get( 'info' ); ?></span></th>
+					</tr></thead>
 				<tbody>
 				<?php foreach ( $rows as $row ) : ?>
 					<tr>
@@ -67,12 +72,16 @@ defined( 'ABSPATH' ) || exit;
 								<span class="gco-pd-na">Not provided</span>
 							<?php else : ?>
 								<strong><?php echo esc_html( $row['figure']['text'] ); ?></strong>
-								<?php if ( 'Estimate' === $row['figure']['basis'] ) : ?>
-									<span class="gco-pd-badge gco-pd-badge--estimate">Estimate</span>
-								<?php endif; ?>
 								<?php if ( $row['change'] ) : ?>
 									<span class="gco-pd-fchange"><?php echo GCO_PD_Shortcodes::change_html( $row['change'] ); ?></span>
 								<?php endif; ?>
+							<?php endif; ?>
+						</td>
+						<td class="gco-pd-center">
+							<?php if ( null === $row['figure']['text'] || '' === $row['figure']['basis'] ) : ?>
+								<span class="gco-pd-na">Not provided</span>
+							<?php else : ?>
+								<span class="gco-pd-badge gco-pd-badge--<?php echo esc_attr( $row['figure']['status'] ); ?>"><?php echo esc_html( $row['figure']['basis'] ); ?></span>
 							<?php endif; ?>
 						</td>
 					</tr>
@@ -111,7 +120,7 @@ defined( 'ABSPATH' ) || exit;
 		<?php endif; ?>
 
 		<?php if ( $history ) : ?>
-			<details class="gco-pd-fhistory">
+			<details class="gco-pd-fhistory" open data-gco-history="5">
 				<summary>Full waiting-time history<?php echo GCO_PD_Icons::get( 'chevron', 'gco-pd-faq__chevron' ); ?></summary>
 				<div class="gco-pd-scroll">
 					<table class="gco-pd-table">
