@@ -300,9 +300,17 @@ The client found the sidebar made the force pages busy and limited the content w
 - Security inspection: the shop button is centred under the products. The shared product list on live holds four IDs but 5026 no longer exists, so a replacement product ID is needed under Force Pages > Shared defaults to fill the fourth place.
 - More space between the sections of a force page (40px, up from 20px; 28px on phones) and roomier cards.
 
-### 0.8.2 — chart label no longer clipped (found on live, 2 Dec 2026)
+### 0.8.2 — client round 3 on the force pages, and the clipped chart label (9 Dec 2026)
 
-With both rounds published, the force page bar chart cut off its left label ("November 2026 (latest FOI)" showed as "ber 2026 (latest FOI)"): the label column was a fixed 150px. The column is now sized from the longest label (about 8px a character), so the labels always fit; short labels keep the old width, and a very long label is shortened with an ellipsis. Three unit tests added.
+- Chart label: with both rounds published the bar chart cut off its left label ("ber 2026 (latest FOI)"); the label column is now sized from the longest label (three unit tests added).
+- Layout: contact details sit beside the "Firearms Licensing in ..." text (area text first on a phone); GP medical is its own full-width card.
+- Glance tiles show the change against the previous FOI on each tile (green arrow down, red arrow up) instead of the green note box; the whole glance row is hidden on phones.
+- Current Waiting Times has a "Figure Type" column (Actual average / Estimate) with the info tooltip.
+- Full waiting-time history opens by default with the latest 5 rounds and a "Show full history" link (`data-gco-history`, front.js).
+- Ticks and quote marks use the brand green.
+- Medical providers are a dropdown list, one item each, ready to link to a popup or page later.
+- "How We Research" box added to force pages; default related guides 4904,9750,1344,9773 (a value already saved on live overrides the default).
+- Backend speed: the Forces, Settings and Setup screens read only page ID and title for their dropdowns instead of loading 500 full pages. The plugin runs no queries at startup.
 
 ## 4. Timeline
 
