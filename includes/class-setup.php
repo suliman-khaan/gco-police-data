@@ -45,21 +45,17 @@ final class GCO_PD_Setup {
 	}
 
 	/**
-	 * Pages the portal layout can go on: published or draft pages, newest first.
+	 * Pages the portal layout can go on: published or draft pages, by title.
 	 *
-	 * @return WP_Post[]
+	 * Reads only what the Setup dropdown shows. post_content is returned as '' (empty page) or 'x' (has content), so
+	 * the page-builder markup of up to 500 pages is not loaded on every visit to the screen.
+	 *
+	 * @return object[] ID, post_title, post_status, post_content.
 	 */
 	public static function pages() {
-		return get_posts(
-			array(
-				'post_type'      => 'page',
-				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-				'posts_per_page' => 500,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'no_found_rows'  => true,
-			)
-		);
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT ID, post_title, post_status, IF( TRIM( post_content ) = '', '', 'x' ) AS post_content FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status IN ( 'publish', 'draft', 'pending', 'private' ) ORDER BY post_title ASC LIMIT 500" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return is_array( $rows ) ? $rows : array();
 	}
 
 	/**

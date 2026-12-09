@@ -308,7 +308,35 @@
 		} );
 	}
 
+	/* ------------------------------------------- Force page history: last N rounds, then "Show full history" */
+	function initHistory( box ) {
+		var keep = parseInt( box.getAttribute( 'data-gco-history' ), 10 ) || 5;
+		var rows = Array.prototype.slice.call( box.querySelectorAll( 'tbody tr' ) );
+		if ( rows.length <= keep ) {
+			return;
+		}
+		var extra = rows.slice( keep );
+		var button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'gco-pd-linkbtn gco-pd-fhistory__more';
+		button.setAttribute( 'aria-expanded', 'false' );
+		var label = 'Show full history (' + rows.length + ' rounds)';
+		function set( open ) {
+			extra.forEach( function ( row ) {
+				row.hidden = ! open;
+			} );
+			button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			button.textContent = open ? 'Show latest ' + keep + ' only' : label;
+		}
+		button.addEventListener( 'click', function () {
+			set( 'true' !== button.getAttribute( 'aria-expanded' ) );
+		} );
+		set( false );
+		box.appendChild( button );
+	}
+
 	function ready() {
+		document.querySelectorAll( '[data-gco-history]' ).forEach( initHistory );
 		document.querySelectorAll( '[data-gco-fnav]' ).forEach( initFnav );
 		document.querySelectorAll( '[data-gco-search]' ).forEach( initSearch );
 		document.querySelectorAll( '[data-gco-tabs]' ).forEach( initTabs );

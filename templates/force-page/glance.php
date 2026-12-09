@@ -5,8 +5,8 @@
  *
  * @var string      $name     Force name.
  * @var string      $heading  The page title, e.g. "Derbyshire Police Firearms Licensing".
- * @var array[]     $rows     label, figure (from GCO_PD_Shortcodes::figure()).
- * @var array|null  $change   days, pct, direction: shotgun grant, latest vs previous FOI.
+ * @var array[]     $rows     label, figure (from GCO_PD_Shortcodes::figure()), change (arrow, text, class or null).
+ * @var array|null  $change   days, pct, direction: shotgun grant, latest vs previous FOI (shown on the tile, not as a note).
  * @var array[]     $stats    [value, label, icon].
  * @var string|null $ref      FOI reference.
  * @var string      $date     Response date (or round).
@@ -63,6 +63,9 @@ $gco_pd_heading = preg_match( '/firearms licen[cs]ing/i', (string) $heading ) ? 
 							<span class="gco-pd-badge gco-pd-badge--estimate">Estimate</span>
 						<?php endif; ?>
 					</span>
+					<?php if ( null !== $row['figure']['text'] && ! empty( $row['change'] ) && 'same' !== $row['change']['class'] ) : ?>
+						<span class="gco-pd-stat__change gco-pd-change gco-pd-change--<?php echo esc_attr( $row['change']['class'] ); ?>"><span aria-hidden="true"><?php echo esc_html( $row['change']['arrow'] ); ?></span> <?php echo esc_html( $row['change']['text'] ); ?></span>
+					<?php endif; ?>
 				</div>
 			</div>
 		<?php endforeach; ?>
@@ -76,13 +79,6 @@ $gco_pd_heading = preg_match( '/firearms licen[cs]ing/i', (string) $heading ) ? 
 			</div>
 		<?php endforeach; ?>
 	</div>
-
-	<?php if ( $change && 0 !== $change['days'] ) : ?>
-		<p class="gco-pd-fglance__change gco-pd-fglance__change--<?php echo esc_attr( (string) $change['direction'] ); ?>">
-			<?php echo GCO_PD_Icons::get( $change['days'] > 0 ? 'arrow-up' : 'arrow-down' ); ?>
-			<span>Shotgun grants <?php echo esc_html( abs( $change['days'] ) . ' ' . ( 1 === abs( $change['days'] ) ? 'day' : 'days' ) . ( $change['days'] > 0 ? ' slower' : ' faster' ) ); ?> than the previous FOI response.</span>
-		</p>
-	<?php endif; ?>
 </section>
 <?php
 // phpcs:enable

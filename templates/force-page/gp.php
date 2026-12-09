@@ -29,19 +29,27 @@ defined( 'ABSPATH' ) || exit;
 	<?php endif; ?>
 	<?php if ( $providers ) : ?>
 		<h3 class="gco-pd-fsub">Medical providers in this area</h3>
-		<ul class="gco-pd-providers">
+		<?php // Each provider opens like a dropdown, so one can later link to a popup or its own page. ?>
+		<div class="gco-pd-providers">
 			<?php foreach ( $providers as $provider ) : ?>
-				<li>
-					<strong><?php echo esc_html( $provider['name'] ); ?></strong>
-					<?php if ( '' !== $provider['phone'] ) : ?>
-						<span>Tel: <?php echo esc_html( $provider['phone'] ); ?></span>
-					<?php endif; ?>
-					<?php if ( '' !== $provider['website'] ) : ?>
-						<a href="<?php echo esc_url( $provider['website'] ); ?>" target="_blank" rel="noopener nofollow"><?php echo esc_html( preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( $provider['website'] ) ) ); ?></a>
-					<?php endif; ?>
-				</li>
+				<?php $gco_pd_has_more = '' !== $provider['phone'] || '' !== $provider['website']; ?>
+				<?php if ( $gco_pd_has_more ) : ?>
+					<details class="gco-pd-provider">
+						<summary><strong><?php echo esc_html( $provider['name'] ); ?></strong><?php echo GCO_PD_Icons::get( 'chevron', 'gco-pd-faq__chevron' ); ?></summary>
+						<div class="gco-pd-provider__body">
+							<?php if ( '' !== $provider['phone'] ) : ?>
+								<span>Tel: <?php echo esc_html( $provider['phone'] ); ?></span>
+							<?php endif; ?>
+							<?php if ( '' !== $provider['website'] ) : ?>
+								<a href="<?php echo esc_url( $provider['website'] ); ?>" target="_blank" rel="noopener nofollow"><?php echo esc_html( preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( $provider['website'] ) ) ); ?></a>
+							<?php endif; ?>
+						</div>
+					</details>
+				<?php else : ?>
+					<div class="gco-pd-provider gco-pd-provider--plain"><strong><?php echo esc_html( $provider['name'] ); ?></strong></div>
+				<?php endif; ?>
 			<?php endforeach; ?>
-		</ul>
+		</div>
 	<?php endif; ?>
 	<?php if ( '' !== $note ) : ?>
 		<p class="gco-pd-fnote"><?php echo nl2br( esc_html( $note ) ); ?></p>
