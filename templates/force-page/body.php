@@ -1,8 +1,9 @@
 <?php
 /**
  * Force page in the same layout as the main police page: a full-width hero band, a row of key figures
- * ("FOI at a glance"), a jump bar, then full-width section cards (GP medical and contact side by side),
- * with guides and sources underneath. Each section is its own template and is skipped when it has nothing to show.
+ * ("FOI at a glance"), a jump bar, then the area text with the contact details beside it, then full-width section
+ * cards, with guides, the research note and sources underneath. Each section is its own template and is skipped when
+ * it has nothing to show.
  *
  * @var string     $name     Force name.
  * @var array      $hero     Hero.
@@ -44,25 +45,27 @@ $gco_pd_part = static function ( $name, $vars ) {
 		</nav>
 	<?php endif; ?>
 
-	<?php echo $gco_pd_part( 'area', $area ); ?>
+	<?php if ( $area && $contact ) : ?>
+		<?php // Contact details sit beside the area text (the area text comes first on a phone). ?>
+		<div class="gco-pd-fpair gco-pd-fpair--top">
+			<?php echo $gco_pd_part( 'contact', $contact ); ?>
+			<?php echo $gco_pd_part( 'area', $area ); ?>
+		</div>
+	<?php else : ?>
+		<?php echo $gco_pd_part( 'area', $area ); ?>
+		<?php echo $gco_pd_part( 'contact', $contact ); ?>
+	<?php endif; ?>
 	<?php echo $gco_pd_part( 'waits', array_merge( $waits, array( 'name' => $name, 'shared' => $shared ) ) ); ?>
 	<?php echo $gco_pd_part( 'applications', $apps ? array_merge( $apps, array( 'name' => $name, 'shared' => $shared ) ) : null ); ?>
 	<?php echo $gco_pd_part( 'reports', $reports ); ?>
-	<?php if ( $gp && $contact ) : ?>
-		<div class="gco-pd-fpair">
-			<?php echo $gco_pd_part( 'gp', $gp ); ?>
-			<?php echo $gco_pd_part( 'contact', $contact ); ?>
-		</div>
-	<?php else : ?>
-		<?php echo $gco_pd_part( 'gp', $gp ); ?>
-		<?php echo $gco_pd_part( 'contact', $contact ); ?>
-	<?php endif; ?>
+	<?php echo $gco_pd_part( 'gp', $gp ); ?>
 	<?php echo $gco_pd_part( 'overview', $overview ); ?>
 	<?php echo $gco_pd_part( 'inspection', $inspect ); ?>
 	<?php if ( $faqs ) : ?>
 		<div id="gco-faqs" class="gco-pd-anchor gco-pd-ffaqs"><?php echo GCO_PD_Shortcodes::template( 'portal-faqs', $faqs ); ?></div>
 	<?php endif; ?>
 	<?php echo $guides; ?>
+	<?php echo GCO_PD_Shortcodes::sc_research( array() ); ?>
 	<?php echo $gco_pd_part( 'review', $review ); ?>
 </div>
 <?php

@@ -839,6 +839,7 @@ final class GCO_PD_Force_Page {
 				$rows[] = array(
 					'label'  => $labels[ $i ] ?? $row['label'],
 					'figure' => $row['figure'],
+					'change' => $row['change'] ?? null,
 				);
 			}
 		}
