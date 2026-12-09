@@ -106,4 +106,31 @@ final class SvgChartTest extends TestCase {
 		$this->assertStringContainsString( '53 days', $svg );
 		$this->assertStringContainsString( '#0f6b3f', $svg ); // Latest bar highlighted.
 	}
+
+	public function test_a_long_bar_label_is_not_clipped() {
+		$svg = GCO_PD_SVG_Chart::bars(
+			array(
+				'June 2026'                  => 68,
+				'November 2026 (latest FOI)' => 65,
+			),
+			array( 'title' => 'Waits', 'unit' => 'days' )
+		);
+		preg_match( '/<rect x="([0-9.]+)"/', $svg, $m );
+		// 26 characters at about 8px each needs well over the old fixed 150px column.
+		$this->assertGreaterThan( 215, (float) $m[1] );
+		$this->assertStringContainsString( 'November 2026 (latest FOI)</text>', $svg );
+	}
+
+	public function test_short_bar_labels_keep_the_default_column() {
+		$svg = GCO_PD_SVG_Chart::bars( array( 'Jun 2026' => 10, 'Nov 2026' => 12 ), array( 'title' => 'Waits' ) );
+		preg_match( '/<rect x="([0-9.]+)"/', $svg, $m );
+		$this->assertSame( 150.0, (float) $m[1] );
+	}
+
+	public function test_a_very_long_label_is_shortened_not_overflowing() {
+		$svg = GCO_PD_SVG_Chart::bars( array( str_repeat( 'Long label ', 12 ) => 5 ), array( 'title' => 'Waits' ) );
+		preg_match( '/<rect x="([0-9.]+)"/', $svg, $m );
+		$this->assertLessThanOrEqual( GCO_PD_SVG_Chart::WIDTH * 0.5, (float) $m[1] );
+		$this->assertStringContainsString( '…</text>', $svg );
+	}
 }
