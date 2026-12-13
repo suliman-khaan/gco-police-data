@@ -328,6 +328,14 @@ The client found the sidebar made the force pages busy and limited the content w
 - Search results sit above the sections below the hero, with a narrow faded scrollbar.
 - Spacing to be reviewed once the client has seen the order.
 
+### 0.8.5 — client round 5, remaining items (14 Dec 2026)
+
+- Blog section always shows: an empty "Related guides" list falls back to the built-in four.
+- The security inspection row is topped up to four with best-selling gun cabinets; unpublished or missing IDs are dropped.
+- "How We Research" box no longer touches the waiting times; the two top columns end level.
+- Optional expert quote on the best-selling cabinet card (shown only with both quote and name).
+- Not in the current offer: product and category templates, the Opvanta website.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
