@@ -427,6 +427,18 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 /* Best-selling cabinet under the contact details, and the national overview: the same grey as the "at a glance" tiles. */
 .gco-pd-fpage .gco-pd-promo, .gco-pd-fpage #gco-overview { background: var(--gco-soft); }
 .gco-pd-promo .gco-pd-card__title { margin: 0 0 14px; }
+/* Both columns end level, whichever text is longer. */
+.gco-pd-fpair--top > #gco-area, .gco-pd-fpair--top > .gco-pd-promo { align-self: stretch; }
+.gco-pd-promo { display: flex; flex-direction: column; }
+.gco-pd-promo__foot { margin-top: auto; padding-top: 14px; }
+.gco-pd-promo__quote { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--gco-line); }
+.gco-pd-promo__quote img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.gco-pd-promo__quote blockquote { margin: 0; padding: 0; border: 0; font-size: .85rem; font-style: italic; color: var(--gco-mute); }
+.gco-pd-promo__quote figcaption { margin-top: 6px; font-size: .8rem; }
+.gco-pd-promo__quote figcaption strong, .gco-pd-promo__quote figcaption span { display: block; }
+/* The research box is its own .gco-pd block, whose margin reset would leave it touching the card above. */
+.gco-pd-fpage > .gco-pd-research { margin-top: 40px; }
+@media (max-width: 760px) { .gco-pd-fpage > .gco-pd-research { margin-top: 28px; } }
 .gco-pd-promo__row { display: flex; align-items: flex-start; gap: 16px; }
 .gco-pd-promo__media { flex: none; width: 140px; padding: 8px; background: #fff; border-radius: 8px; }
 .gco-pd-promo__media img { display: block; width: 100%; height: auto; }
@@ -435,7 +447,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-promo__name a { color: var(--gco-ink); text-decoration: none; }
 .gco-pd-promo__text { margin: .4em 0 0; font-size: .85rem; color: var(--gco-mute); }
 .gco-pd-promo .gco-pd-ticks { margin: 14px 0 0; }
-.gco-pd-promo__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; }
+.gco-pd-promo__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .gco-pd-promo__price { margin: 0; font-size: .85rem; color: var(--gco-mute); }
 .gco-pd-promo__price strong { font-size: 1.6rem; font-weight: 800; color: var(--gco-brand); }
 .gco-pd-promo__foot .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }

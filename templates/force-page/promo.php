@@ -9,6 +9,10 @@
  * @var string   $price   Price markup including VAT, or ''.
  * @var string   $text    Short description.
  * @var string[] $points  Checklist.
+ * @var string   $quote   Expert quote, or ''.
+ * @var string   $who     Quoted person.
+ * @var string   $role    Their role.
+ * @var string   $photo   Their photo <img> markup, or ''.
  *
  * @package GCO_Police_Data
  */
@@ -35,6 +39,15 @@ defined( 'ABSPATH' ) || exit;
 				<li><?php echo GCO_PD_Icons::get( 'check-solid' ); ?><span><?php echo esc_html( $point ); ?></span></li>
 			<?php endforeach; ?>
 		</ul>
+	<?php endif; ?>
+	<?php if ( '' !== $quote ) : ?>
+		<figure class="gco-pd-promo__quote">
+			<?php echo $photo; ?>
+			<div>
+				<blockquote>&ldquo;<?php echo esc_html( $quote ); ?>&rdquo;</blockquote>
+				<figcaption><strong><?php echo esc_html( $who ); ?></strong><?php echo '' !== $role ? '<span>' . esc_html( $role ) . '</span>' : ''; ?></figcaption>
+			</div>
+		</figure>
 	<?php endif; ?>
 	<div class="gco-pd-promo__foot">
 		<?php if ( '' !== $price ) : ?>
