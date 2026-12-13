@@ -293,6 +293,11 @@ final class GCO_PD_Force_Page {
 			return null;
 		}
 		$price = '' !== $product->get_price() ? wc_price( wc_get_price_including_tax( $product ) ) : '';
+		// A quote is only shown when both the words and the person's name are filled in.
+		$quote = trim( (string) $shared['promo_quote'], " \t\n\r\0\x0B\"\u{201C}\u{201D}" );
+		if ( '' === trim( (string) $shared['promo_quote_name'] ) ) {
+			$quote = '';
+		}
 		return array(
 			'heading' => $shared['promo_heading'],
 			'title'   => $product->get_name(),
@@ -301,6 +306,10 @@ final class GCO_PD_Force_Page {
 			'price'   => $price,
 			'text'    => $shared['promo_text'],
 			'points'  => array_values( array_filter( array_map( 'trim', explode( "\n", (string) $shared['promo_points'] ) ), 'strlen' ) ),
+			'quote'   => $quote,
+			'who'     => $shared['promo_quote_name'],
+			'role'    => $shared['promo_quote_role'],
+			'photo'   => $shared['promo_quote_photo'] ? wp_get_attachment_image( (int) $shared['promo_quote_photo'], 'thumbnail', false, array( 'alt' => '' ) ) : '',
 		);
 	}
 
@@ -809,7 +818,7 @@ final class GCO_PD_Force_Page {
 		}
 		$products = '';
 		if ( '' !== $shared['inspection_products'] && shortcode_exists( 'products' ) ) {
-			$products = do_shortcode( '[products columns="4" ids="' . esc_attr( $shared['inspection_products'] ) . '"]' );
+			$products = do_shortcode( '[products columns="4" ids="' . esc_attr( self::four_products( $shared['inspection_products'] ) ) . '"]' );
 		}
 		return array(
 			'title'    => GCO_PD_Profile::fill( $shared['inspection_title'], $name ),
@@ -828,6 +837,39 @@ final class GCO_PD_Force_Page {
 			'btn_url'  => $shared['inspection_btn_url'],
 			'products' => $products,
 		);
+	}
+
+	/**
+	 * The chosen products, topped up with best-selling gun cabinets so the row always has four. A chosen ID that is
+	 * not a published product is dropped.
+	 *
+	 * @param string $ids Comma-separated product IDs.
+	 * @return string
+	 */
+	private static function four_products( $ids ) {
+		$chosen = array_filter(
+			array_map( 'absint', explode( ',', $ids ) ),
+			static function ( $id ) {
+				return 'product' === get_post_type( $id ) && 'publish' === get_post_status( $id );
+			}
+		);
+		if ( count( $chosen ) < 4 ) {
+			$best   = get_posts(
+				array(
+					'post_type'      => 'product',
+					'post_status'    => 'publish',
+					'fields'         => 'ids',
+					'posts_per_page' => 4 - count( $chosen ),
+					'post__not_in'   => $chosen, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
+					'product_cat'    => 'gun-cabinets',
+					'meta_key'       => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery
+					'orderby'        => 'meta_value_num',
+					'order'          => 'DESC',
+				)
+			);
+			$chosen = array_merge( $chosen, $best );
+		}
+		return implode( ',', $chosen );
 	}
 
 	/**
@@ -869,8 +911,9 @@ final class GCO_PD_Force_Page {
 	 */
 	private static function guides( array $profile, array $shared ) {
 		$ids = '' !== $profile['guide_ids'] ? $profile['guide_ids'] : $shared['guide_ids'];
+		// The client's page order includes the blog, so an empty saved list falls back to the built-in guides.
 		if ( '' === $ids ) {
-			return '';
+			$ids = GCO_PD_Profile::shared_defaults()['guide_ids'];
 		}
 		return GCO_PD_Shortcodes::sc_guides(
 			array(
