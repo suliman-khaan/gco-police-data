@@ -312,6 +312,13 @@ The client found the sidebar made the force pages busy and limited the content w
 - "How We Research" box added to force pages; default related guides 4904,9750,1344,9773 (a value already saved on live overrides the default).
 - Backend speed: the Forces, Settings and Setup screens read only page ID and title for their dropdowns instead of loading 500 full pages. The plugin runs no queries at startup.
 
+### 0.8.3 — client round 4 (13 Dec 2026)
+
+- The title on the highlighted "Shop Police Approved Gun Cabinets" card is centred.
+- The automatic holders sentence under the area text ("According to the NPCC / latest figures ...") is removed.
+- New `[gco_figure field="..." show="value|date"]` shortcode: the latest figure for the page's force inside editorial text (newest round that has it). Fields: sg_holders, fac_holders, total_holders, sg_grant, fac_grant, sg_renew, fac_renew, variation, npcc_holders, rank, completed. Typed numbers in existing text have to be swapped for the shortcode by hand.
+- Medical provider links checked on live: already `rel="noopener nofollow"`.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
