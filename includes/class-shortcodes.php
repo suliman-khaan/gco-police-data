@@ -38,6 +38,7 @@ final class GCO_PD_Shortcodes {
 		'gco_force_updated'        => 'force_updated',
 		'gco_police_faq_schema'    => 'faq_schema',
 		'gco_force_page'           => 'force_page',
+		'gco_figure'               => 'figure_text',
 	);
 
 	/**
@@ -1049,6 +1050,18 @@ final class GCO_PD_Shortcodes {
 	}
 
 	/* -------------------------------------------------------------- Force-page blocks */
+
+	/**
+	 * [gco_figure field="sg_holders" show="value" force="auto"]: one latest figure as plain text, for use inside
+	 * a sentence. Inside a force page's own text fields it is filled in by GCO_PD_Force_Page.
+	 *
+	 * @param array $atts Attributes.
+	 * @return string
+	 */
+	public static function sc_figure_text( array $atts ) {
+		$force = self::resolve_force( $atts );
+		return $force ? esc_html( GCO_PD_Force_Page::figure_value( $force, (string) ( $atts['field'] ?? '' ), (string) ( $atts['show'] ?? 'value' ) ) ) : '';
+	}
 
 	/**
 	 * [gco_force_waiting_times force="auto"]
