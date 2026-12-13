@@ -65,6 +65,8 @@
 
 /* Hero */
 .gco-pd-hero { --gco-hero-image: none; position: relative; isolation: isolate; margin: 0; color: #fff; background: #0b3b37; }
+/* The hero keeps its own layer (isolation), so it must sit above the sections that follow or they cover the open search results. The theme's sticky header stays above it. */
+.gco-pd-hero { z-index: 20; }
 /* The photo sits on its own layer so it can be black and white while the green wash and the text stay in colour. */
 .gco-pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gco-hero-image) center right / cover no-repeat; filter: grayscale(1) contrast(1.05); }
 .gco-pd-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 40, 37, .92) 0%, rgba(6, 50, 46, .78) 45%, rgba(6, 50, 46, .15) 100%); }
@@ -93,6 +95,11 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-search__button { flex: none; padding: .6em 1.4em; border: 0; border-radius: 6px; background: var(--gco-brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .gco-pd-search__button:hover { background: var(--gco-brand-d); }
 .gco-pd-search__list { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--gco-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); max-height: 380px; overflow-y: auto; }
+.gco-pd-search__list { scrollbar-width: thin; scrollbar-color: rgba(6, 77, 73, .22) transparent; }
+@supports not (scrollbar-color: auto) {
+	.gco-pd-search__list::-webkit-scrollbar { width: 6px; }
+	.gco-pd-search__list::-webkit-scrollbar-thumb { background: rgba(6, 77, 73, .22); border-radius: 6px; }
+}
 .gco-pd-search__list[hidden] { display: none; }
 .gco-pd-search__list li { margin: 0; }
 .gco-pd-search__list a, .gco-pd-search__list span { display: flex; justify-content: space-between; gap: 12px; padding: .6em .8em; border-radius: 8px; text-decoration: none; color: var(--gco-ink); }
