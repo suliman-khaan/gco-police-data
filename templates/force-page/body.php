@@ -1,8 +1,8 @@
 <?php
 /**
  * Force page in the same layout as the main police page: a full-width hero band, a row of key figures
- * ("FOI at a glance"), a jump bar, then the area text with the contact details beside it, then full-width section
- * cards, with guides, the research note and sources underneath. Each section is its own template and is skipped when
+ * ("FOI at a glance"), a jump bar, then the contact details beside the area text, then full-width section
+ * cards in the client's order, ending with guides and sources. Each section is its own template and is skipped when
  * it has nothing to show.
  *
  * @var string     $name     Force name.
@@ -12,6 +12,7 @@
  * @var array|null $contact  Contact card.
  * @var array|null $gp       GP medical card.
  * @var array|null $area     Area card.
+ * @var array|null $promo    Best-selling cabinet card.
  * @var array|null $reports  Applicant reports.
  * @var array      $waits    Waiting times.
  * @var array|null $apps     Applications, backlog, standards.
@@ -46,26 +47,28 @@ $gco_pd_part = static function ( $name, $vars ) {
 	<?php endif; ?>
 
 	<?php if ( $area && $contact ) : ?>
-		<?php // Contact details sit beside the area text (the area text comes first on a phone). ?>
+		<?php // Contact details, with the best-selling cabinet under them, sit beside the area text. A phone shows contact, area, then the cabinet. ?>
 		<div class="gco-pd-fpair gco-pd-fpair--top">
 			<?php echo $gco_pd_part( 'contact', $contact ); ?>
 			<?php echo $gco_pd_part( 'area', $area ); ?>
+			<?php echo $gco_pd_part( 'promo', $promo ); ?>
 		</div>
 	<?php else : ?>
-		<?php echo $gco_pd_part( 'area', $area ); ?>
 		<?php echo $gco_pd_part( 'contact', $contact ); ?>
+		<?php echo $gco_pd_part( 'area', $area ); ?>
+		<?php echo $gco_pd_part( 'promo', $promo ); ?>
 	<?php endif; ?>
 	<?php echo $gco_pd_part( 'waits', array_merge( $waits, array( 'name' => $name, 'shared' => $shared ) ) ); ?>
 	<?php echo $gco_pd_part( 'applications', $apps ? array_merge( $apps, array( 'name' => $name, 'shared' => $shared ) ) : null ); ?>
+	<?php echo GCO_PD_Shortcodes::sc_research( array() ); ?>
 	<?php echo $gco_pd_part( 'reports', $reports ); ?>
-	<?php echo $gco_pd_part( 'gp', $gp ); ?>
 	<?php echo $gco_pd_part( 'overview', $overview ); ?>
-	<?php echo $gco_pd_part( 'inspection', $inspect ); ?>
+	<?php echo $gco_pd_part( 'gp', $gp ); ?>
 	<?php if ( $faqs ) : ?>
 		<div id="gco-faqs" class="gco-pd-anchor gco-pd-ffaqs"><?php echo GCO_PD_Shortcodes::template( 'portal-faqs', $faqs ); ?></div>
 	<?php endif; ?>
+	<?php echo $gco_pd_part( 'inspection', $inspect ); ?>
 	<?php echo $guides; ?>
-	<?php echo GCO_PD_Shortcodes::sc_research( array() ); ?>
 	<?php echo $gco_pd_part( 'review', $review ); ?>
 </div>
 <?php

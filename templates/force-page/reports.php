@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 	<header class="gco-pd-card__head">
 		<?php echo GCO_PD_Icons::get( 'comment', 'gco-pd-card__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="gco-pd-card__titles">
-			<h2 class="gco-pd-card__title">Previous and Current Applicant Reports</h2>
+			<h2 class="gco-pd-card__title">Previous and Current Applicant Feedback</h2>
 			<p class="gco-pd-card__sub"><?php echo esc_html( $subtitle ); ?></p>
 		</div>
 	</header>

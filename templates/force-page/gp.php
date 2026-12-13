@@ -2,6 +2,7 @@
 /**
  * Force page: GP medical assessments card.
  *
+ * @var string   $title     Title.
  * @var string   $text      Text (HTML, sanitised on save).
  * @var string[] $points    Checklist.
  * @var array[]  $providers name, phone, website.
@@ -17,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <section class="gco-pd-card gco-pd-fcard gco-pd-anchor" id="gco-gp">
 	<header class="gco-pd-card__head">
 		<?php echo GCO_PD_Icons::get( 'medical', 'gco-pd-card__icon' ); ?>
-		<div class="gco-pd-card__titles"><h2 class="gco-pd-card__title">GP Medical Assessments</h2></div>
+		<div class="gco-pd-card__titles"><h2 class="gco-pd-card__title"><?php echo esc_html( $title ); ?></h2></div>
 	</header>
 	<div class="gco-pd-prose"><?php echo wp_kses_post( $text ); ?></div>
 	<?php if ( $points ) : ?>
