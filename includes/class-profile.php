@@ -43,7 +43,7 @@ final class GCO_PD_Profile {
 			'contact_note'     => array( 'textarea', 'Contact note', 'Optional note shown under the contact details.' ),
 			// Area.
 			'area_name'        => array( 'text', 'Area name', 'Used in "Firearms Licensing in {area}". Defaults to the force name without "Police".' ),
-			'area_text'        => array( 'html', 'About licensing in this area', 'The main description of the force and its area.' ),
+			'area_text'        => array( 'html', 'About licensing in this area', 'The main description of the force and its area. To show a latest figure inside a sentence, type [gco_figure field="sg_holders"] (also fac_holders, total_holders, sg_grant, fac_grant, sg_renew, fac_renew, variation, npcc_holders, rank, completed; add show="date" for the month it comes from).' ),
 			'applicant_text'   => array( 'html', 'General applicant information', 'How applications are made (online, postal, telephone ...).' ),
 			'applicant_points' => array( 'lines', 'Applicant checklist', 'One point per line, shown with ticks.' ),
 			// GP medical.

@@ -455,7 +455,7 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-guide--highlight { position: relative; background: var(--gco-brand); border-color: var(--gco-brand); box-shadow: 0 10px 26px rgba(6, 77, 73, .30); }
 .gco-pd-guide--highlight .gco-pd-guide__title a { color: #fff !important; }
 .gco-pd-guide--highlight .gco-pd-guide__title a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-.gco-pd-guide--highlight .gco-pd-guide__title { margin-bottom: 0; font-size: 1.1rem; }
+.gco-pd-guide--highlight .gco-pd-guide__title { margin-bottom: 0; font-size: 1.1rem; text-align: center; }
 .gco-pd-guide--highlight .gco-pd-guide__media { background: var(--gco-brand); }
 .gco-pd-guide__placeholder--shield { flex-direction: column; gap: 14px; background: var(--gco-brand); color: #fff; }
 .gco-pd-guide__placeholder--shield .gco-pd-icon { width: 104px; height: 104px; opacity: 1; stroke-width: 1.4; }
