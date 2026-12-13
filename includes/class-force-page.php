@@ -88,8 +88,8 @@ final class GCO_PD_Force_Page {
 	 */
 	public static function build( array $force ) {
 		$snapshot = GCO_PD_Shortcodes::snapshot();
-		$profile  = GCO_PD_Profile::get( (int) $force['id'] );
-		$shared   = GCO_PD_Profile::shared();
+		$profile  = self::fill_figures( GCO_PD_Profile::get( (int) $force['id'] ), $force );
+		$shared   = self::fill_figures( GCO_PD_Profile::shared(), $force );
 		$name     = $force['name'];
 		$area     = '' !== $profile['area_name'] ? $profile['area_name'] : GCO_PD_Format::short_name( $name );
 
@@ -255,54 +255,111 @@ final class GCO_PD_Force_Page {
 	 * @return array|null
 	 */
 	private static function area( array $force, array $profile, $area ) {
-		$holders = self::holders_sentence( $force );
 		$points  = array_values( array_filter( array_map( 'trim', explode( "\n", $profile['applicant_points'] ) ), 'strlen' ) );
-		if ( '' === $profile['area_text'] && '' === $holders && '' === $profile['applicant_text'] && ! $points ) {
+		if ( '' === $profile['area_text'] && '' === $profile['applicant_text'] && ! $points ) {
 			return null;
 		}
 		return array(
 			'title'          => 'Firearms Licensing in ' . $area,
 			'text'           => wpautop( $profile['area_text'] ),
-			'holders'        => $holders,
 			'applicant_text' => wpautop( $profile['applicant_text'] ),
 			'points'         => $points,
 		);
 	}
 
 	/**
-	 * "There are 5,670 shotgun certificate holders and 1,684 firearm certificate holders in the ... area".
-	 * FOI figures first; NPCC total holders when the force gave none.
+	 * The latest value of one figure for a force, for use inside editorial text ([gco_figure]). Takes the force's
+	 * latest FOI response and, when that did not include the figure, the newest earlier round that did.
 	 *
-	 * @param array $force Snapshot force.
-	 * @return string Plain text.
+	 * @param array  $force Snapshot force.
+	 * @param string $field sg_holders, fac_holders, total_holders, sg_grant, fac_grant, sg_renew, fac_renew,
+	 *                      variation, npcc_holders, rank or completed.
+	 * @param string $show  "value", or "date" for the round (NPCC: quarter) the value comes from.
+	 * @return string Plain text; "not provided" when the force has never sent it; '' for an unknown field.
 	 */
-	public static function holders_sentence( array $force ) {
-		$sg  = $force['foi']['metrics']['sg_holders']['value'] ?? null;
-		$fac = $force['foi']['metrics']['fac_holders']['value'] ?? null;
-		if ( null !== $sg || null !== $fac ) {
-			$parts = array();
-			if ( null !== $sg ) {
-				$parts[] = GCO_PD_Format::number( $sg ) . ' shotgun certificate holders';
+	public static function figure_value( array $force, $field, $show = 'value' ) {
+		if ( 'total_holders' === $field ) {
+			$sg  = self::latest_metric( $force, 'sg_holders' );
+			$fac = self::latest_metric( $force, 'fac_holders' );
+			if ( ! $sg || ! $fac ) {
+				return 'not provided';
 			}
-			if ( null !== $fac ) {
-				$parts[] = GCO_PD_Format::number( $fac ) . ' firearm certificate holders';
+			return 'date' === $show ? GCO_PD_Format::round_label( $sg[1] ) : GCO_PD_Format::number( $sg[0] + $fac[0] );
+		}
+
+		if ( in_array( $field, array( 'npcc_holders', 'rank', 'completed' ), true ) ) {
+			$npcc = $force['npcc'] ?? array();
+			$key  = array( 'npcc_holders' => 'holders', 'rank' => 'rank', 'completed' => 'pct' )[ $field ];
+			if ( ! isset( $npcc[ $key ] ) ) {
+				return 'not provided';
 			}
-			$text = sprintf(
-				'According to the latest figures from %1$s (FOI response, %2$s), there are %3$s in the %1$s area',
-				$force['name'],
-				GCO_PD_Format::round_label( $force['foi']['round'] ),
-				implode( ' and ', $parts )
+			if ( 'date' === $show ) {
+				return (string) ( $npcc['quarter'] ?? '' );
+			}
+			if ( 'rank' === $field ) {
+				return GCO_PD_Format::ordinal( $npcc[ $key ] );
+			}
+			return 'completed' === $field ? GCO_PD_Format::percent( $npcc[ $key ] ) : GCO_PD_Format::number( $npcc[ $key ] );
+		}
+
+		$holders = in_array( $field, array( 'sg_holders', 'fac_holders' ), true );
+		if ( ! $holders && ! isset( self::WAIT_ROWS[ $field ] ) ) {
+			return '';
+		}
+		$found = self::latest_metric( $force, $field );
+		if ( ! $found ) {
+			return 'not provided';
+		}
+		if ( 'date' === $show ) {
+			return GCO_PD_Format::round_label( $found[1] );
+		}
+		return $holders ? GCO_PD_Format::number( $found[0] ) : GCO_PD_Format::days( $found[0] );
+	}
+
+	/**
+	 * A FOI metric from the latest response that has it.
+	 *
+	 * @param array  $force Snapshot force.
+	 * @param string $key   Metric.
+	 * @return array|null [value, round].
+	 */
+	private static function latest_metric( array $force, $key ) {
+		$points = array_reverse( $force['trend'] ?? array() );
+		if ( ! empty( $force['foi'] ) ) {
+			array_unshift( $points, $force['foi'] );
+		}
+		foreach ( $points as $point ) {
+			$value = $point['metrics'][ $key ]['value'] ?? null;
+			if ( null !== $value ) {
+				return array( $value, $point['round'] );
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Replaces [gco_figure field="..."] in every text of a profile with this force's figures. Only this shortcode
+	 * is handled, so the force is always the page's own.
+	 *
+	 * @param array $texts Profile or shared defaults.
+	 * @param array $force Snapshot force.
+	 * @return array
+	 */
+	private static function fill_figures( array $texts, array $force ) {
+		foreach ( $texts as $key => $text ) {
+			if ( ! is_string( $text ) || false === strpos( $text, '[gco_figure' ) ) {
+				continue;
+			}
+			$texts[ $key ] = preg_replace_callback(
+				'/' . get_shortcode_regex( array( 'gco_figure' ) ) . '/',
+				static function ( $match ) use ( $force ) {
+					$atts = (array) shortcode_parse_atts( $match[3] );
+					return esc_html( self::figure_value( $force, (string) ( $atts['field'] ?? '' ), (string) ( $atts['show'] ?? 'value' ) ) );
+				},
+				$text
 			);
-			if ( null !== $sg && null !== $fac ) {
-				$text .= sprintf( ', a combined total of %s certificate holders', GCO_PD_Format::number( $sg + $fac ) );
-			}
-			return $text . '.';
 		}
-		$total = $force['npcc']['holders'] ?? null;
-		if ( null !== $total ) {
-			return sprintf( 'According to the NPCC (%1$s), there are %2$s firearm and shotgun certificate holders in the %3$s area.', $force['npcc']['quarter'], GCO_PD_Format::number( $total ), $force['name'] );
-		}
-		return '';
+		return $texts;
 	}
 
 	/**

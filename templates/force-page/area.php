@@ -4,7 +4,6 @@
  *
  * @var string   $title          Title.
  * @var string   $text           Description (HTML, sanitised on save).
- * @var string   $holders        Holders sentence (plain).
  * @var string   $applicant_text General applicant information (HTML).
  * @var string[] $points         Applicant checklist.
  *
@@ -17,9 +16,6 @@ defined( 'ABSPATH' ) || exit;
 	<h2 class="gco-pd-card__title gco-pd-fcard__title"><?php echo esc_html( $title ); ?></h2>
 	<div class="gco-pd-prose">
 		<?php echo wp_kses_post( $text ); ?>
-		<?php if ( '' !== $holders ) : ?>
-			<p><?php echo esc_html( $holders ); ?></p>
-		<?php endif; ?>
 	</div>
 	<?php if ( '' !== trim( wp_strip_all_tags( $applicant_text ) ) || $points ) : ?>
 		<h3 class="gco-pd-fsub">General applicant information</h3>
