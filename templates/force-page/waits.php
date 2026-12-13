@@ -30,7 +30,7 @@ $gco_pd_help = 'Actual average: the force gave an exact average from its records
 	<header class="gco-pd-card__head">
 		<?php echo GCO_PD_Icons::get( 'clock', 'gco-pd-card__icon' ); ?>
 		<div class="gco-pd-card__titles">
-			<h2 class="gco-pd-card__title">Current Waiting Times</h2>
+			<h2 class="gco-pd-card__title">Current Licensing Waiting Times</h2>
 			<?php if ( ! $empty ) : ?>
 				<p class="gco-pd-card__sub">
 					<?php

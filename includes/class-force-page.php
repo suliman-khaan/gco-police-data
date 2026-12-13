@@ -98,8 +98,9 @@ final class GCO_PD_Force_Page {
 			'name'     => $name,
 			'hero'     => self::hero( $force, $profile, $shared ),
 			'contact'  => self::contact( $profile ),
-			'gp'       => self::gp( $profile, $shared, $name ),
+			'gp'       => self::gp( $profile, $shared, $name, $area ),
 			'area'     => self::area( $force, $profile, $area ),
+			'promo'    => self::promo( $shared ),
 			'reports'  => self::reports( $profile, $name, $shared ),
 			'shared'   => self::shared( $force ),
 			'waits'    => self::waits( $force, $snapshot, $profile, $shared, $name ),
@@ -229,15 +230,17 @@ final class GCO_PD_Force_Page {
 	 * @param array  $profile Profile.
 	 * @param array  $shared  Shared defaults.
 	 * @param string $name    Force name.
+	 * @param string $area    Area name.
 	 * @return array|null
 	 */
-	private static function gp( array $profile, array $shared, $name ) {
+	private static function gp( array $profile, array $shared, $name, $area ) {
 		$text   = '' !== $profile['gp_text'] ? $profile['gp_text'] : GCO_PD_Profile::fill( $shared['gp_text'], $name );
 		$points = array_values( array_filter( array_map( 'trim', explode( "\n", (string) $shared['gp_points'] ) ), 'strlen' ) );
 		if ( '' === $text && ! $points && ! $profile['gp_providers'] ) {
 			return null;
 		}
 		return array(
+			'title'     => 'Firearm Medicals in ' . $area,
 			'text'      => wpautop( $text ),
 			'points'    => $points,
 			'providers' => $profile['gp_providers'],
@@ -264,6 +267,40 @@ final class GCO_PD_Force_Page {
 			'text'           => wpautop( $profile['area_text'] ),
 			'applicant_text' => wpautop( $profile['applicant_text'] ),
 			'points'         => $points,
+		);
+	}
+
+	/**
+	 * The best-selling cabinet card under the contact details. Title, photo, price and link come from the
+	 * WooCommerce product, so they stay current; null when the product is not set or not published.
+	 *
+	 * @param array $shared Shared defaults.
+	 * @return array|null
+	 */
+	private static function promo( array $shared ) {
+		$ref = trim( (string) $shared['promo_product'] );
+		if ( '' === $ref || ! function_exists( 'wc_get_product' ) ) {
+			return null;
+		}
+		if ( ctype_digit( $ref ) ) {
+			$id = (int) $ref;
+		} else {
+			$post = get_page_by_path( basename( untrailingslashit( (string) wp_parse_url( $ref, PHP_URL_PATH ) ) ), OBJECT, 'product' );
+			$id   = $post ? $post->ID : 0;
+		}
+		$product = $id ? wc_get_product( $id ) : null;
+		if ( ! $product || 'publish' !== $product->get_status() ) {
+			return null;
+		}
+		$price = '' !== $product->get_price() ? wc_price( wc_get_price_including_tax( $product ) ) : '';
+		return array(
+			'heading' => $shared['promo_heading'],
+			'title'   => $product->get_name(),
+			'url'     => $product->get_permalink(),
+			'image'   => $product->get_image( 'woocommerce_thumbnail' ),
+			'price'   => $price,
+			'text'    => $shared['promo_text'],
+			'points'  => array_values( array_filter( array_map( 'trim', explode( "\n", (string) $shared['promo_points'] ) ), 'strlen' ) ),
 		);
 	}
 
@@ -937,27 +974,24 @@ final class GCO_PD_Force_Page {
 	 */
 	private static function nav( array $data ) {
 		$nav = array();
-		if ( $data['area'] ) {
-			$nav[] = array( 'gco-area', 'Firearms licensing in this area' );
+		if ( $data['contact'] ) {
+			$nav[] = array( 'gco-contact', 'Contact Details' );
 		}
-		$nav[] = array( 'gco-waits', 'Current waiting times' );
+		if ( $data['area'] ) {
+			$nav[] = array( 'gco-area', 'Firearms Licensing in this Area' );
+		}
+		$nav[] = array( 'gco-waits', 'Current Waiting Times' );
 		if ( $data['apps'] ) {
-			$nav[] = array( 'gco-applications', 'Applications and backlog' );
+			$nav[] = array( 'gco-applications', 'Applications and Backlog' );
 		}
 		if ( $data['reports'] ) {
-			$nav[] = array( 'gco-reports', 'Applicant reports' );
-		}
-		if ( $data['gp'] ) {
-			$nav[] = array( 'gco-gp', 'GP medical assessments' );
-		}
-		if ( $data['contact'] ) {
-			$nav[] = array( 'gco-contact', 'Contact details' );
+			$nav[] = array( 'gco-reports', 'Applicant Feedback' );
 		}
 		if ( $data['overview'] ) {
-			$nav[] = array( 'gco-overview', 'National overview' );
+			$nav[] = array( 'gco-overview', 'National Overview' );
 		}
-		if ( $data['inspect'] ) {
-			$nav[] = array( 'gco-inspection', 'Security inspection' );
+		if ( $data['gp'] ) {
+			$nav[] = array( 'gco-gp', 'Firearm Medicals' );
 		}
 		if ( $data['faqs'] ) {
 			$nav[] = array( 'gco-faqs', 'FAQs' );
