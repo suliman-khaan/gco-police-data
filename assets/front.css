@@ -419,7 +419,27 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 
 /* Contact details beside the area text; a contact card on its own splits address and details */
 .gco-pd-fpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
-.gco-pd-fpair--top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.gco-pd-fpair--top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "contact area" "promo area"; grid-template-rows: auto 1fr; }
+.gco-pd-fpair--top > #gco-contact { grid-area: contact; }
+.gco-pd-fpair--top > #gco-area { grid-area: area; }
+.gco-pd-fpair--top > .gco-pd-promo { grid-area: promo; }
+
+/* Best-selling cabinet under the contact details, and the national overview: the same grey as the "at a glance" tiles. */
+.gco-pd-fpage .gco-pd-promo, .gco-pd-fpage #gco-overview { background: var(--gco-soft); }
+.gco-pd-promo .gco-pd-card__title { margin: 0 0 14px; }
+.gco-pd-promo__row { display: flex; align-items: flex-start; gap: 16px; }
+.gco-pd-promo__media { flex: none; width: 140px; padding: 8px; background: #fff; border-radius: 8px; }
+.gco-pd-promo__media img { display: block; width: 100%; height: auto; }
+.gco-pd-promo__body { flex: 1 1 0; min-width: 0; }
+.gco-pd-promo__name { margin: 0; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
+.gco-pd-promo__name a { color: var(--gco-ink); text-decoration: none; }
+.gco-pd-promo__text { margin: .4em 0 0; font-size: .85rem; color: var(--gco-mute); }
+.gco-pd-promo .gco-pd-ticks { margin: 14px 0 0; }
+.gco-pd-promo__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; }
+.gco-pd-promo__price { margin: 0; font-size: .85rem; color: var(--gco-mute); }
+.gco-pd-promo__price strong { font-size: 1.6rem; font-weight: 800; color: var(--gco-brand); }
+.gco-pd-promo__foot .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }
+@media (max-width: 420px) { .gco-pd-promo__media { width: 100px; } }
 @media (min-width: 600px) {
 	.gco-pd-fpage > #gco-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 28px; }
 	.gco-pd-fpage > #gco-contact > .gco-pd-card__head, .gco-pd-fpage > #gco-contact > .gco-pd-fnote { grid-column: 1 / -1; }
@@ -427,7 +447,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 }
 @media (max-width: 991px) {
 	.gco-pd-fpair, .gco-pd-fpair--top { grid-template-columns: minmax(0, 1fr); }
-	.gco-pd-fpair--top > #gco-area { order: -1; }
+	.gco-pd-fpair--top { grid-template-areas: "contact" "area" "promo"; }
 }
 @media (max-width: 760px) {
 	.gco-pd-fhero__crestwrap { display: none; }
