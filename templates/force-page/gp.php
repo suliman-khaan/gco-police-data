@@ -7,6 +7,7 @@
  * @var string[] $points    Checklist.
  * @var array[]  $providers name, phone, website.
  * @var string   $note      Note.
+ * @var string   $mailto    mailto: link for "get in touch" (provider submissions).
  * @var string   $url       "More about medical requirements" link.
  *
  * @package GCO_Police_Data
@@ -36,7 +37,16 @@ defined( 'ABSPATH' ) || exit;
 				<?php $gco_pd_has_more = '' !== $provider['phone'] || '' !== $provider['website']; ?>
 				<?php if ( $gco_pd_has_more ) : ?>
 					<details class="gco-pd-provider">
-						<summary><strong><?php echo esc_html( $provider['name'] ); ?></strong><?php echo GCO_PD_Icons::get( 'chevron', 'gco-pd-faq__chevron' ); ?></summary>
+						<summary>
+							<span class="gco-pd-provider__head">
+								<strong><?php echo esc_html( $provider['name'] ); ?></strong>
+								<?php if ( '' !== $provider['website'] ) : ?>
+									<?php // The address as plain text (not a link, not bold) so it is visible before the row is opened. ?>
+									<span class="gco-pd-provider__url"><?php echo esc_html( preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( $provider['website'] ) ) ); ?></span>
+								<?php endif; ?>
+							</span>
+							<?php echo GCO_PD_Icons::get( 'chevron', 'gco-pd-faq__chevron' ); ?>
+						</summary>
 						<div class="gco-pd-provider__body">
 							<?php if ( '' !== $provider['phone'] ) : ?>
 								<span>Tel: <?php echo esc_html( $provider['phone'] ); ?></span>
@@ -53,7 +63,14 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	<?php endif; ?>
 	<?php if ( '' !== $note ) : ?>
-		<p class="gco-pd-fnote"><?php echo nl2br( esc_html( $note ) ); ?></p>
+		<?php
+		// "get in touch" opens a new email to the sales inbox, subject filled in.
+		$gco_pd_note = nl2br( esc_html( $note ) );
+		if ( ! empty( $mailto ) ) {
+			$gco_pd_note = preg_replace( '/get in touch/i', '<a href="' . esc_url( $mailto ) . '">$0</a>', $gco_pd_note, 1 );
+		}
+		?>
+		<p class="gco-pd-fnote gco-pd-fgpnote"><?php echo wp_kses_post( $gco_pd_note ); ?></p>
 	<?php endif; ?>
 	<?php if ( '' !== $url ) : ?>
 		<p class="gco-pd-fbtnrow"><a class="gco-pd-outline" href="<?php echo esc_url( $url ); ?>">More about medical requirements<?php echo GCO_PD_Icons::get( 'arrow-right' ); ?></a></p>
