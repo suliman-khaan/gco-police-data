@@ -336,6 +336,16 @@ The client found the sidebar made the force pages busy and limited the content w
 - Optional expert quote on the best-selling cabinet card (shown only with both quote and name).
 - Not in the current offer: product and category templates, the Opvanta website.
 
+### 0.8.6 — client round 6 (18 Dec 2026)
+
+- Best-selling cabinet card: heading "Voted №1 Best First Gun Cabinet" and the client's new description (a saved copy of the old wording is replaced once, on upgrade).
+- Spacing: guides and the force browser no longer touch the card above; more room in the feedback, overview, medical, FAQ and inspection cards; note boxes have equal padding.
+- Applicant feedback: bolder quote marks; "by email" opens a new email to sales@ with the subject "[force] Firearms Licensing Feedback".
+- National overview: white card again with the four grey figure tiles. The NPCC source line is built from the imported quarter, not typed text, so it stays.
+- New under the overview: "Visit the Police Licensing Hub" button and the portal's A–Z force browser.
+- Medical providers: the website address shows as plain text beside each name; "get in touch" opens a new email (subject "[force] Firearms Licensing Medical Provider Submission"); provider links already carry rel="nofollow".
+- Hero photo sits lower so the gun stock is not cut off.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.

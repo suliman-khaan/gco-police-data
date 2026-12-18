@@ -15,7 +15,7 @@ final class GCO_PD_Install {
 	/**
 	 * Current schema version. Bump when the table definitions below change.
 	 */
-	const DB_VERSION = '5';
+	const DB_VERSION = '6';
 
 	/**
 	 * Option holding the installed schema version.
@@ -60,6 +60,7 @@ final class GCO_PD_Install {
 		self::create_tables();
 		self::add_capability();
 		self::link_force_pages();
+		GCO_PD_Profile::refresh_promo_copy();
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION, true );
 	}
 
