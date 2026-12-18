@@ -7,6 +7,7 @@
 # 2. merges development into main (--no-ff, --no-commit)
 # 3. removes every path in .release-exclude from the merge result
 # 4. commits "Release vX.Y.Z", tags vX.Y.Z, switches back to development
+# 5. builds the install zip into dev/dist/ (gitignored)
 #
 # NEVER merge main back into development: main's history deletes the dev files,
 # so that merge would delete them on development too. Hotfixes go on development
@@ -57,6 +58,10 @@ main() {
 	git tag -a "$tag" -m "Release $tag"
 	git checkout -q development
 	echo "Released $tag on main. Push with: git push origin main development --follow-tags"
+	# Install zip for this release, next to the other releases (gitignored).
+	mkdir -p dev/dist
+	git archive --format=zip --prefix=gco-police-data/ -o "dev/dist/gco-police-data-$version.zip" "$tag"
+	echo "Zip: dev/dist/gco-police-data-$version.zip"
 }
 
 main "$@"
