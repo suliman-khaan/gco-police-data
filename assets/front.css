@@ -68,7 +68,7 @@
 /* The hero keeps its own layer (isolation), so it must sit above the sections that follow or they cover the open search results. The theme's sticky header stays above it. */
 .gco-pd-hero { z-index: 20; }
 /* The photo sits on its own layer so it can be black and white while the green wash and the text stay in colour. */
-.gco-pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gco-hero-image) center right / cover no-repeat; filter: grayscale(1) contrast(1.05); }
+.gco-pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gco-hero-image) right 78% / cover no-repeat; filter: grayscale(1) contrast(1.05); }
 .gco-pd-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 40, 37, .92) 0%, rgba(6, 50, 46, .78) 45%, rgba(6, 50, 46, .15) 100%); }
 /* The hero band runs edge to edge but its content lines up with the rest of the page: the section breaks out of the
    theme's container with negative margins and pads its content back in, so it needs no stretched WPBakery row. */
@@ -289,7 +289,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fhistory summary::-webkit-details-marker { display: none; }
 .gco-pd-fhistory[open] .gco-pd-faq__chevron { transform: rotate(180deg); }
 
-.gco-pd-stats--plain .gco-pd-stat { background: #fff; }
+.gco-pd-stats--plain .gco-pd-stat { background: var(--gco-soft); }
 .gco-pd-inspect__row { display: flex; align-items: center; gap: 18px; }
 .gco-pd-inspect__text { flex: 1 1 auto; min-width: 0; }
 .gco-pd-inspect__text .gco-pd-card__title { margin-bottom: .4em; }
@@ -425,7 +425,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fpair--top > .gco-pd-promo { grid-area: promo; }
 
 /* Best-selling cabinet under the contact details, and the national overview: the same grey as the "at a glance" tiles. */
-.gco-pd-fpage .gco-pd-promo, .gco-pd-fpage #gco-overview { background: var(--gco-soft); }
+.gco-pd-fpage .gco-pd-promo { background: var(--gco-soft); }
 .gco-pd-promo .gco-pd-card__title { margin: 0 0 14px; }
 /* Both columns end level, whichever text is longer. */
 .gco-pd-fpair--top > #gco-area, .gco-pd-fpair--top > .gco-pd-promo { align-self: stretch; }
@@ -502,3 +502,43 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 
 /* A-Z browse: collapsed hint */
 .gco-pd-az__hint { margin: 0; padding: 14px 0 4px; color: var(--gco-mute); font-size: .9rem; }
+
+/* Client round 6 (0.8.6): spacing, note box, quote marks, medical providers, overview and the hub block */
+/* Sections that are their own .gco-pd block (guides, the force browser) lose their margin to the nested reset, so they touched the card above. */
+.gco-pd-fpage > .gco-pd-card.gco-pd, .gco-pd-fpage > .gco-pd-fhub { margin-top: 40px; }
+@media (max-width: 760px) { .gco-pd-fpage > .gco-pd-card.gco-pd, .gco-pd-fpage > .gco-pd-fhub { margin-top: 28px; } }
+
+/* Note boxes: the paragraph margins inside them made the text sit high; padding is now the same all round. */
+.gco-pd-fnote { padding: 14px 16px; }
+.gco-pd-fnote > p:first-child, .gco-pd-fnote > :first-child { margin-top: 0; }
+.gco-pd-fnote > p:last-child, .gco-pd-fnote > :last-child { margin-bottom: 0; }
+.gco-pd-fnote > p { margin-block: 0 .6em; }
+.gco-pd-fnote > p:last-child { margin-bottom: 0; }
+
+/* Applicant feedback: more room around the quote cards, bolder quote marks */
+.gco-pd-freports__intro { margin-bottom: 24px; }
+.gco-pd-ffeedback { margin-top: 26px; }
+.gco-pd-quote__mark { height: .5em; font-size: 3.4rem; font-weight: 900; -webkit-text-stroke: 1.5px currentColor; }
+
+/* Overview: more room above and below the four figures */
+.gco-pd-fpage #gco-overview .gco-pd-fnational { margin-bottom: 26px; }
+.gco-pd-fpage #gco-overview .gco-pd-fsource { margin-top: 20px; }
+
+/* Medical providers */
+.gco-pd-fpage .gco-pd-ticks + .gco-pd-fsub, .gco-pd-fpage .gco-pd-prose + .gco-pd-fsub { margin-top: 28px; }
+.gco-pd-fpage #gco-gp .gco-pd-fsub { margin-bottom: 14px; }
+.gco-pd-fgpnote { margin-top: 22px; }
+.gco-pd-provider__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; min-width: 0; }
+.gco-pd-provider__url { font-weight: 400; color: var(--gco-ink); overflow-wrap: anywhere; }
+
+/* FAQs: room between the heading and the questions */
+.gco-pd-fpage .gco-pd-card--faqs .gco-pd-card__head { margin-bottom: 26px; }
+
+/* Security inspection: room under the title and above the products */
+.gco-pd-fpage .gco-pd-inspect__text .gco-pd-card__title { margin-bottom: .8em; }
+.gco-pd-fpage .gco-pd-inspect__products { margin-top: 32px; }
+
+/* Under the national overview: back to the hub, or pick another force */
+.gco-pd-fhub__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 0 0 24px; }
+.gco-pd-fhub__row span { color: var(--gco-mute); }
+.gco-pd-fhub .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }

@@ -245,6 +245,7 @@ final class GCO_PD_Force_Page {
 			'points'    => $points,
 			'providers' => $profile['gp_providers'],
 			'note'      => $profile['gp_note'],
+			'mailto'    => self::mailto( $name . ' Firearms Licensing Medical Provider Submission' ),
 			'url'       => $shared['gp_url'],
 		);
 	}
@@ -430,8 +431,29 @@ final class GCO_PD_Force_Page {
 			'subtitle' => sprintf( 'Real experiences from people who have applied to %s for a shotgun or firearm certificate.', $name ),
 			'intro'    => $profile['reports_intro'],
 			'quotes'   => $quotes,
-			'feedback' => GCO_PD_Profile::fill( (string) ( $shared['feedback_text'] ?? '' ), $name ),
+			'feedback' => self::link_email( GCO_PD_Profile::fill( (string) ( $shared['feedback_text'] ?? '' ), $name ), $name . ' Firearms Licensing Feedback' ),
 		);
+	}
+
+	/**
+	 * A mailto: link to the sales inbox with the subject filled in.
+	 *
+	 * @param string $subject Subject line.
+	 * @return string
+	 */
+	public static function mailto( $subject ) {
+		return 'mailto:sales@guncabinetsonline.co.uk?subject=' . rawurlencode( $subject );
+	}
+
+	/**
+	 * Turns "by email" in the feedback invitation into a link that opens a new email to the sales inbox.
+	 *
+	 * @param string $html    Text (limited HTML).
+	 * @param string $subject Subject line.
+	 * @return string
+	 */
+	private static function link_email( $html, $subject ) {
+		return preg_replace( '/\bby email\b/', 'by <a href="' . esc_url( self::mailto( $subject ) ) . '">email</a>', (string) $html, 1 );
 	}
 
 	/**

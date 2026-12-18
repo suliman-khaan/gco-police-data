@@ -169,9 +169,9 @@ final class GCO_PD_Profile {
 			'share_title'          => 'Know someone applying or renewing their certificate with {force}?',
 			'share_text'           => 'Share these latest waiting times with them.',
 			'feedback_text'        => '<strong>Have feedback you wish to share?</strong> If you have had a recent interaction with {force} Firearms Licensing and wish to share it, please let us know by email and we\'ll consider adding it to this page.',
-			'promo_heading'       => 'Best Selling First Gun Cabinet',
+			'promo_heading'       => 'Voted №1 Best First Gun Cabinet',
 			'promo_product'       => 'huntguard-rangemore-5-gun-cabinet',
-			'promo_text'          => 'Room for up to 5 shotguns or scoped rifles, with a 3mm steel door, two seven-lever locks and an internal ammunition locker.',
+			'promo_text'          => 'Our bestselling cabinet, voted No. 1 best first gun cabinet. Holds up to 5 guns with a 3mm steel door, twin 7-lever locks and ammo locker.',
 			'promo_points'        => "Exceeds BS 7558 for UK police approval\nCarpeted base with soft moulded gun rack\nFree UK mainland delivery and fixing bolts included",
 			'promo_quote'         => '',
 			'promo_quote_name'    => '',
@@ -282,6 +282,31 @@ final class GCO_PD_Profile {
 	public static function shared() {
 		$stored = get_option( self::SHARED_OPTION, array() );
 		return array_merge( self::shared_defaults(), is_array( $stored ) ? array_intersect_key( $stored, self::shared_fields() ) : array() );
+	}
+
+	/**
+	 * One-off (0.8.6): a saved best-selling cabinet heading or description that still holds the old built-in
+	 * wording is dropped, so the new default shows. Anything the client edited by hand is left alone.
+	 */
+	public static function refresh_promo_copy() {
+		$stored = get_option( self::SHARED_OPTION, array() );
+		if ( ! is_array( $stored ) ) {
+			return;
+		}
+		$old = array(
+			'promo_heading' => 'Best Selling First Gun Cabinet',
+			'promo_text'    => 'Room for up to 5 shotguns or scoped rifles, with a 3mm steel door, two seven-lever locks and an internal ammunition locker.',
+		);
+		$changed = false;
+		foreach ( $old as $key => $text ) {
+			if ( isset( $stored[ $key ] ) && $text === $stored[ $key ] ) {
+				unset( $stored[ $key ] );
+				$changed = true;
+			}
+		}
+		if ( $changed ) {
+			update_option( self::SHARED_OPTION, $stored, false );
+		}
 	}
 
 	/**
