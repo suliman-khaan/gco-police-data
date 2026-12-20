@@ -996,7 +996,8 @@ final class GCO_PD_Shortcodes {
 		++$instance;
 		$id       = 'gco-pd-az-' . $instance;
 		$all_text = str_replace( '43', (string) count( $snapshot['forces'] ), $atts['all_text'] );
-		$link     = '<a class="gco-pd-card__link" href="#' . esc_attr( $id ) . '" data-gco-az-all="' . esc_attr( $id ) . '">' . esc_html( $all_text ) . GCO_PD_Icons::get( 'arrow-right' ) . '</a>';
+		// No title (e.g. nested in another card, as on the force pages) means no card shell and no header link either.
+		$link     = '' !== $atts['title'] ? '<a class="gco-pd-card__link" href="#' . esc_attr( $id ) . '" data-gco-az-all="' . esc_attr( $id ) . '">' . esc_html( $all_text ) . GCO_PD_Icons::get( 'arrow-right' ) . '</a>' : '';
 
 		$body = self::template(
 			'portal-az',

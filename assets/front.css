@@ -68,7 +68,7 @@
 /* The hero keeps its own layer (isolation), so it must sit above the sections that follow or they cover the open search results. The theme's sticky header stays above it. */
 .gco-pd-hero { z-index: 20; }
 /* The photo sits on its own layer so it can be black and white while the green wash and the text stay in colour. */
-.gco-pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gco-hero-image) right 78% / cover no-repeat; filter: grayscale(1) contrast(1.05); }
+.gco-pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gco-hero-image) right bottom / cover no-repeat; filter: grayscale(1) contrast(1.05); }
 .gco-pd-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 40, 37, .92) 0%, rgba(6, 50, 46, .78) 45%, rgba(6, 50, 46, .15) 100%); }
 /* The hero band runs edge to edge but its content lines up with the rest of the page: the section breaks out of the
    theme's container with negative margins and pads its content back in, so it needs no stretched WPBakery row. */
@@ -425,7 +425,6 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fpair--top > .gco-pd-promo { grid-area: promo; }
 
 /* Best-selling cabinet under the contact details, and the national overview: the same grey as the "at a glance" tiles. */
-.gco-pd-fpage .gco-pd-promo { background: var(--gco-soft); }
 .gco-pd-promo .gco-pd-card__title { margin: 0 0 14px; }
 /* Both columns end level, whichever text is longer. */
 .gco-pd-fpair--top > #gco-area, .gco-pd-fpair--top > .gco-pd-promo { align-self: stretch; }
@@ -504,9 +503,9 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-az__hint { margin: 0; padding: 14px 0 4px; color: var(--gco-mute); font-size: .9rem; }
 
 /* Client round 6 (0.8.6): spacing, note box, quote marks, medical providers, overview and the hub block */
-/* Sections that are their own .gco-pd block (guides, the force browser) lose their margin to the nested reset, so they touched the card above. */
-.gco-pd-fpage > .gco-pd-card.gco-pd, .gco-pd-fpage > .gco-pd-fhub { margin-top: 40px; }
-@media (max-width: 760px) { .gco-pd-fpage > .gco-pd-card.gco-pd, .gco-pd-fpage > .gco-pd-fhub { margin-top: 28px; } }
+/* Sections that are their own .gco-pd block (guides) lose their margin to the nested reset, so they touched the card above. */
+.gco-pd-fpage > .gco-pd-card.gco-pd { margin-top: 40px; }
+@media (max-width: 760px) { .gco-pd-fpage > .gco-pd-card.gco-pd { margin-top: 28px; } }
 
 /* Note boxes: the paragraph margins inside them made the text sit high; padding is now the same all round. */
 .gco-pd-fnote { padding: 14px 16px; }
@@ -538,7 +537,23 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-fpage .gco-pd-inspect__text .gco-pd-card__title { margin-bottom: .8em; }
 .gco-pd-fpage .gco-pd-inspect__products { margin-top: 32px; }
 
-/* Under the national overview: back to the hub, or pick another force */
+/* National overview: the hub button and force browser now sit in the same card, not a separate one below it */
+.gco-pd-fhub { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--gco-line); }
 .gco-pd-fhub__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 0 0 24px; }
 .gco-pd-fhub__row span { color: var(--gco-mute); }
 .gco-pd-fhub .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }
+.gco-pd-fhub .gco-pd-fsub { margin-top: 0; }
+.gco-pd-fhub__sub { margin: 0 0 14px; }
+/* Nested without its own card shell: drop the outer .gco-pd's own margin reset and the az-browser's own spacing rules made for standing alone. */
+.gco-pd-fhub .gco-pd-az { margin: 0; }
+.gco-pd-fhub .gco-pd-az__nav { margin-bottom: 14px; }
+
+/* Round 6 (client): best-selling cabinet card now the same colour as "How We Research" */
+.gco-pd-fpage .gco-pd-promo { background: #eef5f3; }
+
+/* Round 6 (client): a trial of justified body text across the force page's prose blocks */
+.gco-pd-fpage .gco-pd-prose p, .gco-pd-fpage .gco-pd-freports__intro, .gco-pd-fpage .gco-pd-fnote, .gco-pd-fpage .gco-pd-promo__text, .gco-pd-fpage .gco-pd-card__sub {
+	text-align: justify;
+	text-align-last: left; /* the last line of a short paragraph stays left, not stretched */
+	hyphens: auto;
+}
