@@ -17,7 +17,6 @@
  * @var array      $waits    Waiting times.
  * @var array|null $apps     Applications, backlog, standards.
  * @var array|null $shared   Shared department notice.
- * @var array|null $overview National overview.
  * @var array|null $inspect  Security inspection.
  * @var array|null $faqs     FAQs.
  * @var string     $guides   Related guides markup.
@@ -60,9 +59,9 @@ $gco_pd_part = static function ( $name, $vars ) {
 	<?php endif; ?>
 	<?php echo $gco_pd_part( 'waits', array_merge( $waits, array( 'name' => $name, 'shared' => $shared ) ) ); ?>
 	<?php echo $gco_pd_part( 'applications', $apps ? array_merge( $apps, array( 'name' => $name, 'shared' => $shared ) ) : null ); ?>
-	<?php echo GCO_PD_Shortcodes::sc_research( array() ); ?>
+	<?php // The hub button and force browser sit in this box, not their own, at the client's request. ?>
+	<?php echo GCO_PD_Shortcodes::sc_research( array( 'force_hub' => '1', 'hub_portal' => (string) ( $hero['portal'] ?? '' ) ) ); ?>
 	<?php echo $gco_pd_part( 'reports', $reports ); ?>
-	<?php echo $gco_pd_part( 'overview', $overview ); ?>
 	<?php echo $gco_pd_part( 'gp', $gp ); ?>
 	<?php if ( $faqs ) : ?>
 		<div id="gco-faqs" class="gco-pd-anchor gco-pd-ffaqs"><?php echo GCO_PD_Shortcodes::template( 'portal-faqs', $faqs ); ?></div>
