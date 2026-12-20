@@ -1023,6 +1023,9 @@ final class GCO_PD_Shortcodes {
 			array(
 				'title'       => 'How We Research UK Firearms Licensing',
 				'next_review' => '',
+				// Force pages only (client round 8): the hub button and force browser, in this same card.
+				'force_hub'   => '',
+				'hub_portal'  => '',
 			),
 			$atts,
 			'gco_police_research'
@@ -1046,6 +1049,8 @@ final class GCO_PD_Shortcodes {
 				'text'        => wp_kses_post( wpautop( str_replace( array( '<p>', '</p>' ), '', $text ) ) ),
 				'updated'     => $dates ? GCO_PD_Format::date( max( $dates ) ) : '',
 				'next_review' => $atts['next_review'],
+				'show_hub'    => '' !== $atts['force_hub'],
+				'hub_portal'  => (string) $atts['hub_portal'],
 			)
 		);
 	}
