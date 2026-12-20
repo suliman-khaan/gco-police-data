@@ -111,6 +111,10 @@ final class GCO_PD_Force_Page {
 			'guides'   => self::guides( $profile, $shared ),
 			'review'   => self::review( $force, $profile, $shared, $name ),
 		);
+		if ( $data['overview'] ) {
+			// The hub button and force browser sit inside the same card as the overview, at the client's request.
+			$data['overview']['portal'] = (string) $data['hero']['portal'];
+		}
 		$data['glance'] = self::glance( $force, $data['waits'], $shared );
 		$data['nav']    = self::nav( $data );
 		return $data;

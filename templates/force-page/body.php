@@ -63,7 +63,6 @@ $gco_pd_part = static function ( $name, $vars ) {
 	<?php echo GCO_PD_Shortcodes::sc_research( array() ); ?>
 	<?php echo $gco_pd_part( 'reports', $reports ); ?>
 	<?php echo $gco_pd_part( 'overview', $overview ); ?>
-	<?php echo $overview ? $gco_pd_part( 'hub', array( 'portal' => (string) ( $hero['portal'] ?? '' ) ) ) : ''; ?>
 	<?php echo $gco_pd_part( 'gp', $gp ); ?>
 	<?php if ( $faqs ) : ?>
 		<div id="gco-faqs" class="gco-pd-anchor gco-pd-ffaqs"><?php echo GCO_PD_Shortcodes::template( 'portal-faqs', $faqs ); ?></div>
