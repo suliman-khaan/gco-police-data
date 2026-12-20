@@ -354,6 +354,15 @@ The client found the sidebar made the force pages busy and limited the content w
 - Trial: body text across the force page (area, GP, overview, waiting-times, applicant-feedback, note boxes) is now justified, to compare against the left-aligned look.
 - Not a bug: "Updated" and "Page reviewed / Next review" are a manual editorial field (admin → force profile), not tied to the FOI data import. Clearing "Page reviewed" makes "Updated" fall back to the FOI response date automatically; a newer data import on its own does not move it.
 
+### 0.8.8 — client round 8 (21 Dec 2026)
+
+- Deleted the National Overview card. Its four NPCC figures and source line now sit inside the Current Waiting Times card, under the table; the written national-comparison text is no longer shown anywhere (the field is still there in admin, just unused). Its jump-bar pill is gone too.
+- The hub button and force browser ("Visit the Police Licensing Hub" / the A–Z list) now live inside "How We Research", under its text: the letters first, the button centred underneath. `sc_research()` takes new `force_hub`/`hub_portal` atts so the main portal page's own research box is unaffected.
+- Removed the "[Force] has not yet answered our [round] request, so these are its [round] figures" line from the waiting-times card.
+- Fixed the Figure Type info-icon tooltip showing nothing on hover: inside a horizontally-scrolling table a tooltip opening upward was clipped by the scroll container; it now opens downward for that icon (`.gco-pd-info--down`), where the table's own height doesn't clip it.
+- Not done here: the search/cart icon header, delivery banner and inspection-photo spacing/hover note from the client's screenshot — that's the site's theme header, not this plugin; flagged back to the client rather than guessed at. Also not done: the SEO audit, the extra Google-flagged issues and the Klaviyo email-capture idea — all parked for the separate SEO/Klaviyo thread.
+- The "shotgun stock looks wrong" report turned out to be the AI-generated hero photo itself (anatomically off), not a cropping issue — already told to the client; no further CSS crop change made.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.

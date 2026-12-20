@@ -92,6 +92,9 @@ final class GCO_PD_Force_Page {
 		$shared   = self::fill_figures( GCO_PD_Profile::shared(), $force );
 		$name     = $force['name'];
 		$area     = '' !== $profile['area_name'] ? $profile['area_name'] : GCO_PD_Format::short_name( $name );
+		// The NPCC national-overview figures no longer have their own card: they sit inside the waiting-times
+		// card instead, at the client's request.
+		$npcc     = self::overview( $force, $name, $profile );
 
 		$data = array(
 			'force'    => $force,
@@ -103,18 +106,13 @@ final class GCO_PD_Force_Page {
 			'promo'    => self::promo( $shared ),
 			'reports'  => self::reports( $profile, $name, $shared ),
 			'shared'   => self::shared( $force ),
-			'waits'    => self::waits( $force, $snapshot, $profile, $shared, $name ),
+			'waits'    => self::waits( $force, $snapshot, $profile, $shared, $name, $npcc ),
 			'apps'     => self::applications( $force ),
-			'overview' => self::overview( $force, $name, $profile ),
 			'inspect'  => self::inspection( $shared, $name, $profile ),
 			'faqs'     => self::faqs( $profile, $name ),
 			'guides'   => self::guides( $profile, $shared ),
 			'review'   => self::review( $force, $profile, $shared, $name ),
 		);
-		if ( $data['overview'] ) {
-			// The hub button and force browser sit inside the same card as the overview, at the client's request.
-			$data['overview']['portal'] = (string) $data['hero']['portal'];
-		}
 		$data['glance'] = self::glance( $force, $data['waits'], $shared );
 		$data['nav']    = self::nav( $data );
 		return $data;
@@ -465,12 +463,16 @@ final class GCO_PD_Force_Page {
 	 *
 	 * @param array $force    Snapshot force.
 	 * @param array $snapshot Snapshot.
+	 * @param array|null $npcc The NPCC national-overview figures, shown inside this card (client round 8).
 	 * @return array
 	 */
-	private static function waits( array $force, array $snapshot, array $profile = array(), array $shared = array(), $name = '' ) {
+	private static function waits( array $force, array $snapshot, array $profile = array(), array $shared = array(), $name = '', $npcc = null ) {
 		$foi = $force['foi'] ?? null;
 		if ( ! $foi ) {
-			return array( 'empty' => true );
+			return array(
+				'empty'    => true,
+				'overview' => $npcc,
+			);
 		}
 
 		$rows = array();
@@ -557,6 +559,7 @@ final class GCO_PD_Force_Page {
 			'pdf'     => $pdf,
 			'history' => $history,
 			'columns' => array_intersect_key( GCO_PD_Format::METRIC_LABELS, self::WAIT_ROWS ),
+			'overview' => $npcc,
 		);
 	}
 
@@ -1055,9 +1058,6 @@ final class GCO_PD_Force_Page {
 		}
 		if ( $data['reports'] ) {
 			$nav[] = array( 'gco-reports', 'Applicant Feedback' );
-		}
-		if ( $data['overview'] ) {
-			$nav[] = array( 'gco-overview', 'National Overview' );
 		}
 		if ( $data['gp'] ) {
 			$nav[] = array( 'gco-gp', 'Firearm Medicals' );

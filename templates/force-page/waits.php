@@ -18,6 +18,7 @@
  * @var string      $pdf     PDF URL or ''.
  * @var array[]     $history round, cells (metric => figure).
  * @var array       $columns metric => label.
+ * @var array|null  $overview The NPCC national-overview figures, shown in this card (client round 8).
  *
  * @package GCO_Police_Data
  */
@@ -48,10 +49,10 @@ $gco_pd_help = 'Actual average: the force gave an exact average from its records
 
 	<?php if ( $empty ) : ?>
 		<p class="gco-pd-empty"><?php echo esc_html( sprintf( 'We have not yet received a Freedom of Information response from %s. This section will update when we do.', $name ) ); ?></p>
-	<?php else : ?>
-		<?php if ( $stale && $latest ) : ?>
-			<p class="gco-pd-fnote"><?php echo esc_html( sprintf( '%1$s has not yet answered our %2$s request, so these are its %3$s figures.', $name, $latest, $round ) ); ?></p>
+		<?php if ( $overview ) : ?>
+			<?php echo GCO_PD_Shortcodes::template( 'force-page/overview', $overview ); ?>
 		<?php endif; ?>
+	<?php else : ?>
 		<?php if ( '' !== $text ) : ?>
 			<div class="gco-pd-prose gco-pd-fwaits__text"><?php echo wp_kses_post( $text ); ?></div>
 		<?php endif; ?>
@@ -61,7 +62,7 @@ $gco_pd_help = 'Actual average: the force gave an exact average from its records
 				<thead><tr>
 						<th scope="col">Application type</th>
 						<th scope="col" class="gco-pd-num">Processing time</th>
-						<th scope="col" class="gco-pd-center">Figure Type <span class="gco-pd-info" tabindex="0" role="note" aria-label="<?php echo esc_attr( $gco_pd_help ); ?>" data-tip="<?php echo esc_attr( $gco_pd_help ); ?>"><?php echo GCO_PD_Icons::get( 'info' ); ?></span></th>
+						<th scope="col" class="gco-pd-center">Figure Type <span class="gco-pd-info gco-pd-info--down" tabindex="0" role="note" aria-label="<?php echo esc_attr( $gco_pd_help ); ?>" data-tip="<?php echo esc_attr( $gco_pd_help ); ?>"><?php echo GCO_PD_Icons::get( 'info' ); ?></span></th>
 					</tr></thead>
 				<tbody>
 				<?php foreach ( $rows as $row ) : ?>
@@ -89,6 +90,10 @@ $gco_pd_help = 'Actual average: the force gave an exact average from its records
 				</tbody>
 			</table>
 		</div>
+
+		<?php if ( $overview ) : ?>
+			<?php echo GCO_PD_Shortcodes::template( 'force-page/overview', $overview ); ?>
+		<?php endif; ?>
 
 		<?php if ( '' !== trim( wp_strip_all_tags( (string) $note ) ) ) : ?>
 			<div class="gco-pd-fnote gco-pd-fwaits__note"><?php echo wp_kses_post( $note ); ?></div>

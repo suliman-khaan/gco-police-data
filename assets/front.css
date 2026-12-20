@@ -45,7 +45,10 @@
 .gco-pd-info::after { content: attr(data-tip); position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 260px; padding: .55em .75em; background: var(--gco-ink); color: #fff; font-size: 12px; font-weight: 400; font-style: normal; line-height: 1.4; text-align: left; border-radius: 6px; display: none; pointer-events: none; }
 .gco-pd-info:hover::after, .gco-pd-info:focus::after { display: block; }
 .gco-pd-stat:nth-child(n+3) .gco-pd-info::after { left: auto; right: -8px; transform: none; }
-.gco-pd-scroll .gco-pd-info::after { content: none; }
+/* Inside a horizontally-scrolling table, a tooltip opening upward is clipped by the scroll container: open it
+   downward instead, which stays within the table's own height and so isn't clipped. */
+.gco-pd-info--down::after { bottom: auto; top: calc(100% + 8px); }
+.gco-pd-scroll .gco-pd-info:not(.gco-pd-info--down)::after { content: none; }
 @media (min-width: 761px) { .gco-pd-card--leaderboard tbody th, .gco-pd-table--waits tbody th { white-space: nowrap; } }
 
 /* Tables */
@@ -177,6 +180,9 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 
 /* Research */
 .gco-pd-research { display: flex; align-items: center; gap: 18px; padding: 20px 22px; background: #eef5f3; border: 1px solid #d6e6e2; border-radius: 10px; }
+.gco-pd-research__row { display: flex; align-items: center; gap: 18px; flex: 1 1 auto; min-width: 0; }
+/* Force pages only: the hub button and force browser sit under the text, not beside it. */
+.gco-pd-research--hub { flex-direction: column; align-items: stretch; }
 .gco-pd-research__icon { width: 34px; height: 34px; color: var(--gco-brand); align-self: flex-start; }
 .gco-pd-research__text { flex: 1 1 auto; font-size: .85rem; }
 .gco-pd-research__text p { margin: .3em 0 0; }
@@ -332,7 +338,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 	.gco-pd-card__link { order: 3; flex-basis: calc(100% - 48px); margin-left: 48px; }
 	.gco-pd-glance, .gco-pd-faqs--cols-2 { grid-template-columns: 1fr; }
 	.gco-pd-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.gco-pd-research { flex-wrap: wrap; }
+	.gco-pd-research, .gco-pd-research__row { flex-wrap: wrap; }
 	.gco-pd-research__dates { flex: 1 1 100%; }
 	.gco-pd-table th, .gco-pd-table td { padding: .55em .6em; }
 	.gco-pd-table .gco-pd-rank { width: 3em; }
@@ -537,16 +543,17 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-fpage .gco-pd-inspect__text .gco-pd-card__title { margin-bottom: .8em; }
 .gco-pd-fpage .gco-pd-inspect__products { margin-top: 32px; }
 
-/* National overview: the hub button and force browser now sit in the same card, not a separate one below it */
+/* Round 8 (client): the hub button and force browser sit under "How We Research", in the same card, letters first */
 .gco-pd-fhub { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--gco-line); }
-.gco-pd-fhub__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 0 0 24px; }
-.gco-pd-fhub__row span { color: var(--gco-mute); }
+.gco-pd-fhub__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 14px 0 0; }
 .gco-pd-fhub .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }
-.gco-pd-fhub .gco-pd-fsub { margin-top: 0; }
-.gco-pd-fhub__sub { margin: 0 0 14px; }
-/* Nested without its own card shell: drop the outer .gco-pd's own margin reset and the az-browser's own spacing rules made for standing alone. */
+/* Nested without its own card shell: drop the outer .gco-pd's own margin reset. */
 .gco-pd-fhub .gco-pd-az { margin: 0; }
-.gco-pd-fhub .gco-pd-az__nav { margin-bottom: 14px; }
+
+/* Round 8 (client): the NPCC national-overview figures, now inside the Current Waiting Times card */
+.gco-pd-fnpcc { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--gco-line); }
+.gco-pd-fnpcc .gco-pd-fsub { margin-top: 0; }
+.gco-pd-fnpcc__sub { margin: 0 0 14px; }
 
 /* Round 6 (client): best-selling cabinet card now the same colour as "How We Research" */
 .gco-pd-fpage .gco-pd-promo { background: #eef5f3; }
