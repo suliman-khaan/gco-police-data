@@ -346,6 +346,14 @@ The client found the sidebar made the force pages busy and limited the content w
 - Medical providers: the website address shows as plain text beside each name; "get in touch" opens a new email (subject "[force] Firearms Licensing Medical Provider Submission"); provider links already carry rel="nofollow".
 - Hero photo sits lower so the gun stock is not cut off.
 
+### 0.8.7 — client round 7 (20 Dec 2026)
+
+- The hub button and force browser ("Visit the Police Licensing Hub" / "Browse All Police Forces") are now inside the National Overview card, not a separate box below it. The duplicate "View all 43 police forces" header link is dropped there; the A-Z "All" button still does the same thing.
+- Best-selling cabinet card: background colour matches "How We Research" (`#eef5f3`), not the grey stat-tile colour.
+- Hero photo: cropped further down (`right bottom`) so the gun stock isn't cut off. Not SEO; the technical SEO audit PDF is a separate job in its own thread.
+- Trial: body text across the force page (area, GP, overview, waiting-times, applicant-feedback, note boxes) is now justified, to compare against the left-aligned look.
+- Not a bug: "Updated" and "Page reviewed / Next review" are a manual editorial field (admin → force profile), not tied to the FOI data import. Clearing "Page reviewed" makes "Updated" fall back to the FOI response date automatically; a newer data import on its own does not move it.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
