@@ -367,6 +367,10 @@ The client found the sidebar made the force pages busy and limited the content w
 
 - Force pages no longer rely on a Yoast title ever being set manually: `GCO_PD_SEO` hooks `wpseo_title` to derive a consistent "[Force] Police Firearms Licensing & Waiting Times | Gun Cabinets Online" title from the force's own name on every request, fixing title drift across all 43 pages (past and future) without further manual edits. Part of the separate technical SEO audit thread, not a client-round change.
 
+### 0.8.10 — SEO fix: dynamic force-page meta description (21 Dec 2026)
+
+- Mirrors the 0.8.9 title fix: `GCO_PD_SEO` now also hooks `wpseo_metadesc` to derive a consistent meta description ("Discover [Force] firearms licensing waiting times, shotgun and firearm certificate application and renewal times, independent FOI research and performance data.") from the force's own name on every request, across all 43 pages. Part of the separate technical SEO audit thread, not a client-round change.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
