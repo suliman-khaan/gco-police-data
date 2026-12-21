@@ -22,4 +22,15 @@ final class SEOTest extends TestCase {
 			GCO_PD_SEO::title_for( 'Avon and Somerset Police', 'Gun Cabinets Online' )
 		);
 	}
+
+	public function test_metadesc_strips_the_force_suffix_and_always_ends_the_same_way(): void {
+		$this->assertSame(
+			'Discover Durham firearms licensing waiting times, shotgun and firearm certificate application and renewal times, independent FOI research and performance data.',
+			GCO_PD_SEO::metadesc_for( 'Durham Constabulary' )
+		);
+		$this->assertSame(
+			'Discover Avon and Somerset firearms licensing waiting times, shotgun and firearm certificate application and renewal times, independent FOI research and performance data.',
+			GCO_PD_SEO::metadesc_for( 'Avon and Somerset Police' )
+		);
+	}
 }

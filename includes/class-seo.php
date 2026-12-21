@@ -23,6 +23,7 @@ final class GCO_PD_SEO {
 	 */
 	public static function init() {
 		add_filter( 'wpseo_title', array( __CLASS__, 'force_page_title' ) );
+		add_filter( 'wpseo_metadesc', array( __CLASS__, 'force_page_metadesc' ) );
 	}
 
 	/**
@@ -56,5 +57,38 @@ final class GCO_PD_SEO {
 	 */
 	public static function title_for( $name, $site_name ) {
 		return GCO_PD_Format::short_name( $name ) . ' Police Firearms Licensing & Waiting Times | ' . $site_name;
+	}
+
+	/**
+	 * Replaces Yoast's computed meta description with a fixed format when the current page is linked to a force.
+	 *
+	 * @param string $metadesc Yoast's computed meta description.
+	 * @return string
+	 */
+	public static function force_page_metadesc( $metadesc ) {
+		if ( ! is_page() ) {
+			return $metadesc;
+		}
+		$page_id = (int) get_queried_object_id();
+		if ( ! $page_id ) {
+			return $metadesc;
+		}
+		$force = GCO_PD_Repository::get_force_by_page( $page_id );
+		if ( ! $force ) {
+			return $metadesc;
+		}
+		return self::metadesc_for( $force->name );
+	}
+
+	/**
+	 * The meta description every force page should have, built from the force's own name. Pure (no
+	 * WordPress calls), so it is covered by the unit tests.
+	 *
+	 * @param string $name Force name, e.g. "Durham Constabulary".
+	 * @return string
+	 */
+	public static function metadesc_for( $name ) {
+		return 'Discover ' . GCO_PD_Format::short_name( $name )
+			. ' firearms licensing waiting times, shotgun and firearm certificate application and renewal times, independent FOI research and performance data.';
 	}
 }
