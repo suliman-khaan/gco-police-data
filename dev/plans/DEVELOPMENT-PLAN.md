@@ -363,6 +363,10 @@ The client found the sidebar made the force pages busy and limited the content w
 - Not done here: the search/cart icon header, delivery banner and inspection-photo spacing/hover note from the client's screenshot — that's the site's theme header, not this plugin; flagged back to the client rather than guessed at. Also not done: the SEO audit, the extra Google-flagged issues and the Klaviyo email-capture idea — all parked for the separate SEO/Klaviyo thread.
 - The "shotgun stock looks wrong" report turned out to be the AI-generated hero photo itself (anatomically off), not a cropping issue — already told to the client; no further CSS crop change made.
 
+### 0.8.9 — SEO fix 6: dynamic force-page title (21 Dec 2026)
+
+- Force pages no longer rely on a Yoast title ever being set manually: `GCO_PD_SEO` hooks `wpseo_title` to derive a consistent "[Force] Police Firearms Licensing & Waiting Times | Gun Cabinets Online" title from the force's own name on every request, fixing title drift across all 43 pages (past and future) without further manual edits. Part of the separate technical SEO audit thread, not a client-round change.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
