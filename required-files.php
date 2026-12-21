@@ -29,6 +29,7 @@ return array(
 	'includes/class-plugin.php',
 	'includes/class-profile.php',
 	'includes/class-repository.php',
+	'includes/class-seo.php',
 	'includes/class-settings.php',
 	'includes/class-setup.php',
 	'includes/class-shortcodes.php',

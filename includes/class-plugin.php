@@ -75,6 +75,7 @@ final class GCO_PD_Plugin {
 		}
 		GCO_PD_Shortcodes::init();
 		GCO_PD_WPBakery::init();
+		GCO_PD_SEO::init();
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			GCO_PD_CLI::register();
 			GCO_PD_CLI_Portal::register();
