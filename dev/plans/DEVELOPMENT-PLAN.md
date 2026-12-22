@@ -376,6 +376,12 @@ The client found the sidebar made the force pages busy and limited the content w
 - Leaderboard subtitle lowercased: "Top N forces for …" is now "top N forces for …" on both the Shortest and Longest Reported Times columns (one shared string, so both fixed together).
 - Removed the "We have not yet received a Freedom of Information response from [Force]. This section will update when we do." message from the waiting-times card for forces with no FOI response yet; the card now just shows its header (plus the national overview figures, if set) with nothing further.
 
+### 0.8.12 — client round 9, spacing (22 Dec 2026)
+
+- More breathing room under the full-width hero on the main portal page, above the national stat tiles (`.gco-pd-row-hero` margin-bottom 20px → 40px).
+- More space between the divider line and the "Browse All Police Forces" A–Z row inside "How We Research" (`.gco-pd-fhub` padding-top 28px → 36px).
+- Added space between a shared-department note (e.g. Norfolk/Suffolk) and the waiting-times table that follows it on force pages (`.gco-pd-fshared` margin-bottom: 18px).
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
