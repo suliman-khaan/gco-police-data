@@ -371,6 +371,11 @@ The client found the sidebar made the force pages busy and limited the content w
 
 - Mirrors the 0.8.9 title fix: `GCO_PD_SEO` now also hooks `wpseo_metadesc` to derive a consistent meta description ("Discover [Force] firearms licensing waiting times, shotgun and firearm certificate application and renewal times, independent FOI research and performance data.") from the force's own name on every request, across all 43 pages. Part of the separate technical SEO audit thread, not a client-round change.
 
+### 0.8.11 — client round 9 (22 Dec 2026)
+
+- Leaderboard subtitle lowercased: "Top N forces for …" is now "top N forces for …" on both the Shortest and Longest Reported Times columns (one shared string, so both fixed together).
+- Removed the "We have not yet received a Freedom of Information response from [Force]. This section will update when we do." message from the waiting-times card for forces with no FOI response yet; the card now just shows its header (plus the national overview figures, if set) with nothing further.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
