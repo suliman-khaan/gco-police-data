@@ -48,7 +48,6 @@ $gco_pd_help = 'Actual average: the force gave an exact average from its records
 	<?php endif; ?>
 
 	<?php if ( $empty ) : ?>
-		<p class="gco-pd-empty"><?php echo esc_html( sprintf( 'We have not yet received a Freedom of Information response from %s. This section will update when we do.', $name ) ); ?></p>
 		<?php if ( $overview ) : ?>
 			<?php echo GCO_PD_Shortcodes::template( 'force-page/overview', $overview ); ?>
 		<?php endif; ?>

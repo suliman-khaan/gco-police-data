@@ -25,7 +25,7 @@ $gco_pd_lists = array(
 				<?php echo GCO_PD_Icons::get( $list[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<div>
 					<h3><?php echo esc_html( $list[2] ); ?></h3>
-					<p><?php echo esc_html( sprintf( 'Top %1$d forces for %2$s', count( $list[3] ), $phrase ) ); ?></p>
+					<p><?php echo esc_html( sprintf( 'top %1$d forces for %2$s', count( $list[3] ), $phrase ) ); ?></p>
 				</div>
 			</header>
 			<ol class="gco-pd-glance__list">
