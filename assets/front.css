@@ -319,7 +319,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 .gco-pd-fapps__list .gco-pd-fchange { display: block; margin: 2px 0 0; font-size: .8rem; }
 .gco-pd-fapps__backlog { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--gco-line); border-radius: 8px; background: #fbfdfc; }
 .gco-pd-fapps__backlog .gco-pd-fsub { margin-top: 0; }
-.gco-pd-fshared { display: flex; gap: 8px; align-items: flex-start; background: #eaf1fd; color: #12306b; }
+.gco-pd-fshared { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 18px; background: #eaf1fd; color: #12306b; }
 .gco-pd-fshared .gco-pd-icon { width: 18px; height: 18px; margin-top: 2px; }
 
 @media (max-width: 760px) {
@@ -356,7 +356,7 @@ html:has(.gco-pd-hero) { overflow-x: hidden; }
 }
 
 /* WPBakery rows holding portal blocks: breathing room under the full-width hero */
-.vc_row.gco-pd-row-hero { margin-bottom: 20px !important; }
+.vc_row.gco-pd-row-hero { margin-bottom: 40px !important; }
 
 /* Force page: by-type table, service standards, how to apply */
 .gco-pd-fapps__table, .gco-pd-fapps__methods { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--gco-line); border-radius: 8px; background: #fbfdfc; }
@@ -544,7 +544,7 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-fpage .gco-pd-inspect__products { margin-top: 32px; }
 
 /* Round 8 (client): the hub button and force browser sit under "How We Research", in the same card, letters first */
-.gco-pd-fhub { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--gco-line); }
+.gco-pd-fhub { margin-top: 28px; padding-top: 36px; border-top: 1px solid var(--gco-line); }
 .gco-pd-fhub__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 14px 0 0; }
 .gco-pd-fhub .gco-pd-button { display: inline-flex; align-items: center; gap: .4em; }
 /* Nested without its own card shell: drop the outer .gco-pd's own margin reset. */
