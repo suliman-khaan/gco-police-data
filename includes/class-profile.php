@@ -163,7 +163,7 @@ final class GCO_PD_Profile {
 			'inspection_text'     => 'Before a certificate can be granted, a Firearms Enquiry Officer (FEO) will usually visit your home to assess your firearm security arrangements. Your gun cabinet should meet BS 7558:1992 and be securely installed in a suitable location.',
 			'inspection_image'    => 0,
 			'inspection_products' => '',
-			'inspection_btn_text' => 'View Gun Cabinets',
+			'inspection_btn_text' => 'Shop Gun Cabinets',
 			'inspection_btn_url'  => home_url( '/product-category/gun-cabinets/' ),
 			'waits_note'           => 'Where a processing time range was provided by the force, the figures shown represent the midpoint of that range to allow consistent comparison with other police forces included within our national firearms licensing dataset.',
 			'share_title'          => 'Know someone applying or renewing their certificate with {force}?',

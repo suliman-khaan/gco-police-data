@@ -382,6 +382,10 @@ The client found the sidebar made the force pages busy and limited the content w
 - More space between the divider line and the "Browse All Police Forces" A–Z row inside "How We Research" (`.gco-pd-fhub` padding-top 28px → 36px).
 - Added space between a shared-department note (e.g. Norfolk/Suffolk) and the waiting-times table that follows it on force pages (`.gco-pd-fshared` margin-bottom: 18px).
 
+### 0.8.13 — client round 9, inspection CTA wording (22 Dec 2026)
+
+- The force-page inspection-card button's default text changed from "View Gun Cabinets" to "Shop Gun Cabinets" (`$shared['inspection_btn_text']` default in `class-profile.php`), shown on all 43 force pages unless a force has its own override saved.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
