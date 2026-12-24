@@ -12,13 +12,13 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="gco-pd gco-pd-az" id="<?php echo esc_attr( $id ); ?>" data-gco-az>
+	<p class="gco-pd-az__hint" hidden>Choose a letter or select All to find your local force</p>
 	<nav class="gco-pd-az__nav" aria-label="Filter forces by first letter">
 		<a class="gco-pd-az__letter gco-pd-az__all" href="#<?php echo esc_attr( $id ); ?>" data-letter="">All</a>
 		<?php foreach ( array_keys( $groups ) as $letter ) : ?>
 			<a class="gco-pd-az__letter" href="#<?php echo esc_attr( $id . '-' . $letter ); ?>" data-letter="<?php echo esc_attr( $letter ); ?>"><?php echo esc_html( $letter ); ?></a>
 		<?php endforeach; ?>
 	</nav>
-	<p class="gco-pd-az__hint" hidden>Choose a letter or select All to find your local force</p>
 	<div class="gco-pd-az__groups">
 		<?php foreach ( $groups as $letter => $forces ) : ?>
 			<section class="gco-pd-az__group" id="<?php echo esc_attr( $id . '-' . $letter ); ?>" data-letter="<?php echo esc_attr( $letter ); ?>">

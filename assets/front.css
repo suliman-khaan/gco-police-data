@@ -506,7 +506,7 @@ body:has(.gco-pd-fpage) #main .main-content { padding-top: 0; }
 .gco-pd-guide__badge { padding: 4px 14px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 
 /* A-Z browse: collapsed hint */
-.gco-pd-az__hint { margin: 0; padding: 14px 0 4px; color: var(--gco-mute); font-size: .9rem; }
+.gco-pd-az__hint { margin: 0; padding: 0 0 10px; color: var(--gco-mute); font-size: .9rem; }
 
 /* Client round 6 (0.8.6): spacing, note box, quote marks, medical providers, overview and the hub block */
 /* Sections that are their own .gco-pd block (guides) lose their margin to the nested reset, so they touched the card above. */

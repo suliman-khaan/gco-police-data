@@ -386,6 +386,11 @@ The client found the sidebar made the force pages busy and limited the content w
 
 - The force-page inspection-card button's default text changed from "View Gun Cabinets" to "Shop Gun Cabinets" (`$shared['inspection_btn_text']` default in `class-profile.php`), shown on all 43 force pages unless a force has its own override saved.
 
+### 0.8.14 — client round 9, browse-forces hint position (24 Dec 2026)
+
+- "Choose a letter or select All to find your local force" now sits above the A–Z letter row instead of below it (`templates/portal-az.php`); `.gco-pd-az__hint` padding swapped from top to bottom to match.
+- Investigated the "spacing fix isn't showing on mobile" report: it isn't mobile-specific. `wp-content/cache/min/1/.../gco-police-data/assets/front.css` on the live site is a stale, pre-0.8.12 minified copy on both desktop and mobile — the site's cache plugin (cache paths point to WP Rocket) hasn't regenerated its minified/combined CSS since the spacing fixes shipped. No plugin-side fix: needs the site cache (and any "Critical CSS"/background-CSS job) purged after an install, not just the page cache.
+
 ## 4. Timeline
 
 Assumes work starts **Mon 16 Nov 2026**; the FOI data arrives ~**30 Nov**.
